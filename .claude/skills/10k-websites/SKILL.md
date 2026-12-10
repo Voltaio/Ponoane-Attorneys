@@ -14,9 +14,21 @@ This is an adaptation of the original 10k-websites skill. The creative workflow,
 1. What the user says in the current conversation.
 2. The project's own instructions (project brief, `CLAUDE.md`, approved plan, approved brand assets and tokens).
 3. This skill.
-4. Any files in a `references/` folder beside this skill (the original static-site references). Their laws, numbers and ffmpeg commands apply. Their static-site delivery details (single `index.html`, zip deploy, hand-patched og tags, plain script tags) do not, and neither do their instructions to connect a generation service, spend credits, connect a hosting provider or deploy.
+4. The files in `references/` beside this skill (the original static-site references, kept unchanged). Their techniques, numbers, code patterns and ffmpeg commands apply. Their static-site delivery details (single `index.html`, zip deploy, hand-patched og tags, plain script tags) do not, and neither do their instructions to connect a generation service, spend credits, connect a hosting provider or deploy. `references/README.md` lists what to ignore.
 
 When two levels disagree, follow the higher one and say so in one line.
+
+## Reference files
+
+Read the reference for the phase you are in, not all of them at once. Start with `references/README.md`.
+
+| File | Use it for |
+|---|---|
+| `references/design-package.md` | The structure of the Design Package (Phase 5) |
+| `references/prompt-laws.md` | The twelve hero laws in full, brief templates and phrasing traps (Phases 4, 6, 7) |
+| `references/ffmpeg-recipes.md` | Exact commands for video and still processing (Phases 6, 7) |
+| `references/scrub-pipeline.md` | Working code and numbers for the scroll hero, legibility, entrances, motion rules and the self-test (Phases 8, 9) |
+| `references/troubleshooting.md` | Symptom, cause and fix tables (any phase) |
 
 ## Non-negotiables
 
@@ -30,6 +42,7 @@ When two levels disagree, follow the higher one and say so in one line.
 - **Never fake a person.** Generate a likeness only from a photo of someone who has agreed to appear. Never present a generated person as real staff or a real client.
 - **Approved brand wins.** An approved logo, palette or typeface is fixed. Do not recolour, redraw or "improve" it, and do not add an accent colour the project has not approved.
 - **Done means tested.** Never say something works unless it was run and checked.
+- **Edit files safely.** Follow "Safe file editing" below. Never rewrite copy or content with a shell one-liner.
 - **Stay in the architecture.** Next.js App Router, TypeScript, Tailwind CSS and Motion. Do not add dependencies, change the stack, restructure the app, or build a separate vanilla HTML version without saying why and getting agreement.
 
 ## The stack contract
@@ -112,7 +125,7 @@ Find the brand premise: ONE real word or idea from the subject's world that the 
 
 ### Phase 5. The Creative Director's Loop and the Design Package
 
-Write one document that holds every creative decision, complete, before any asset is sourced or made. Whoever picks it up should need nothing else to build the right site. It is written at two levels.
+Write one document that holds every creative decision, complete, before any asset is sourced or made. Its original structure is in `references/design-package.md`; the version below extends it to many pages. Whoever picks it up should need nothing else to build the right site. It is written at two levels.
 
 **Site level**
 
@@ -130,7 +143,7 @@ Write one document that holds every creative decision, complete, before any asse
 1. The page's job and its one call to action.
 2. For a scroll-directed hero (still or film), the band map: one row per band with range (a starting point), what the imagery is doing at that moment, verbatim copy, and one named entrance that echoes it.
 3. The static-hero copy block: headline, subline and call to action composed to stand over the still with no journey behind them. On this stack it is also what the server renders, so it is the SEO and no-JavaScript version too.
-4. The section outline in order, each section with verbatim copy and its layout skeleton. No two adjacent sections share a skeleton.
+4. The section outline in order, each section with verbatim copy and its layout skeleton. No two adjacent sections share a skeleton. Where the page carries a FAQ, it answers the real objections found in discovery, in the clients' own words.
 5. The one interactive moment, if this page carries it, and the section it lives in.
 6. Form microcopy and the success and error states.
 7. Metadata: title, description, and the Open Graph image.
@@ -141,7 +154,7 @@ Two rules govern the package: every line of copy in it ships verbatim, and every
 
 ### Phase 6. Hero stills and site imagery
 
-1. Work through the asset plan in priority order: approved brand assets, user-supplied photography and originals, code-drawn artwork, then free or affordable tools with a confirmed licence.
+1. Work through the asset plan in priority order: approved brand assets, user-supplied photography and originals, code-drawn artwork, then free or affordable tools with a confirmed licence. When writing a brief, read the templates and the two phrasing traps (negative space, true centring) in `references/prompt-laws.md`.
 2. Where an asset must come from the user, send the brief and continue building against a labelled placeholder at the final aspect ratio.
 3. Inspect every candidate (step 7 of "Media sourcing") and check the hero still with the site header mocked over it at a wide and a short window.
 4. Process approved stills once: about 1920px wide for full-bleed use, one clean compression pass, originals kept outside `public/`.
@@ -151,13 +164,13 @@ Two rules govern the package: every line of copy in it ships verbatim, and every
 
 ### Phase 7. The hero film (optional, skipped by default)
 
-Skip this phase unless the user wants a film and one of these is true: they have supplied footage, they have approved a free route, or they have approved the exact cost of a paid one. Skipping it loses nothing; the still hero is the finished design.
+Reference: `references/prompt-laws.md` for the shot and `references/ffmpeg-recipes.md` for every command. Skip this phase unless the user wants a film and one of these is true: they have supplied footage, they have approved a free route, or they have approved the exact cost of a paid one. Skipping it loses nothing; the still hero is the finished design.
 
 When it does run:
 
 1. Judge the footage against the twelve laws before building on it, whatever its source. If footage is being commissioned or generated, write the shot from the templates below.
 2. For any paid route, check the real price first and present it. The user approves the amount and the tool before anything is spent. A failed attempt is reported with what it cost; a retry needs the same approval.
-3. Extract start, middle and end frames from the raw and inspect them. Check that the ending truly rests. If it drifts, trim to the last steady frame before considering a new take.
+3. Extract start, middle and end frames from the raw and inspect them. Check that the ending truly rests with the one-command ending-rest check in `references/ffmpeg-recipes.md`. If it drifts, trim to the last steady frame before considering a new take.
 4. Tier 2 journeys are joined from segments in a single encode, with every seam inside motion.
 
 ⛔ **VIDEO GATE.** The user approves the film. Three failed takes on one concept means the concept is wrong; go back to Phase 4.
@@ -169,7 +182,7 @@ When it does run:
 
 ### Phase 8. The build (Next.js)
 
-Build in this order: tokens and fonts, layout shell and navigation, the homepage to a finished standard, then the remaining pages. The build wires the Design Package in exactly and never paraphrases its copy. The full standard is in "The Next.js build standard" below.
+Build in this order: tokens and fonts, layout shell and navigation, the homepage to a finished standard, then the remaining pages. The build wires the Design Package in exactly and never paraphrases its copy. The full standard is in "The Next.js build standard" below. Before building or changing a scroll-directed hero, read `references/scrub-pipeline.md` and port its code by the rules in "Porting the reference code".
 
 ### Phase 9. The copy gate and the self-test
 
@@ -177,7 +190,7 @@ Run both before the user sees anything. Report what was found and what was fixed
 
 **Copy gate.** Search the content modules and page files for viewer-facing text and require: zero em dashes, zero stock words (for example elevate, seamless, unlock, unleash, cutting-edge, world-class, tailored solutions, navigate the complexities, look no further, in today's fast-paced world), and a read-through for AI tells such as reflexive triplets and empty staccato. Deliberate brand devices written in the Design Package stay. Then run the placeholder audit: list every `[PLACEHOLDER]` still present, in copy and in imagery, against the asset register.
 
-**Self-test.** The checklist is in "Quality floor and self-test" below.
+**Self-test.** The checklist is in "Quality floor and self-test" below. The flick-test harness and the contrast audit code are in `references/scrub-pipeline.md`; known failures and their fixes are in `references/troubleshooting.md`.
 
 ⛔ **REVIEW GATE.** The user reviews the tested build.
 
@@ -191,7 +204,7 @@ What this skill does before then is keep the project ready for any host. The req
 
 ## The twelve hero laws
 
-Written for a hero film, and they govern a scroll-directed still hero just as well: read "motion" as the directed movement of the stills and "footage" as the imagery. Laws 2, 3 and 8 matter mainly when there is real video.
+Each law is explained in full in `references/prompt-laws.md`. They were written for a hero film, and they govern a scroll-directed still hero just as well: read "motion" as the directed movement of the stills and "footage" as the imagery. Laws 2, 3 and 8 matter mainly when there is real video.
 
 1. **The motion agrees with the scroll.** Scrolling down must read as going down, opening up or arriving.
 2. **One subject, one continuous motion, no cuts.** Never ask for one thing to become a different thing.
@@ -263,6 +276,25 @@ One engine drives both scroll-directed modes. The original engineering standard 
 - **The video is decorative:** `muted`, `playsInline`, `preload="none"`, `aria-hidden`, `tabIndex={-1}`, no controls, promoted to its own compositor layer.
 - The film sits over the same stage, bands and stills, so adding or removing it changes one layer and nothing else.
 
+### Porting the reference code
+
+`references/scrub-pipeline.md` holds tested vanilla JavaScript and CSS. Keep its logic and numbers; change only its delivery:
+
+- **One hook, for example `lib/use-scroll-hero.ts`.** Everything the reference keeps in script-level variables (`target`, `shown`, `rafId`, `seekBusy`, `pendingTime`, band caches) lives in refs inside the hook. Nothing at module level, so two mounts never share state.
+- **Refs, not selectors.** Replace `document.querySelector` with refs passed to the hook. Replace `classList` toggles for state with a `data-state` attribute written through the stage ref, styled from CSS.
+- **Effects with cleanup.** Every `addEventListener`, observer, timer, `matchMedia` listener and `requestAnimationFrame` is set up in an effect and removed in its cleanup. Scroll listeners are passive.
+- **Typed.** Bands are a typed array (`{ start: number; end: number; ramp?: number; spread?: number }`) that comes from the Design Package, not from numbers scattered through markup.
+- **Paths.** `assets/...` becomes `/media/...` under `public/`. Stills go through `next/image`.
+- **The maths, unchanged:**
+  - Progress: scroll distance through the pinned hero divided by its height minus one viewport, clamped 0 to 1.
+  - Smoothing: `shown += (target - shown) * (1 - Math.pow(1 - 0.16, dt / 16.667))`, with `dt` capped at 100ms; stop the loop when the gap is under 0.0005.
+  - Band opacity: smoothstep in over `f` and out over `f`, where `f = Math.min(0.02, (end - start) / 3)`. The first band skips the ease-in and the last band skips the ease-out.
+  - Band assembly: `k = clamp((p - start) / (ramp ?? Math.min(0.025, (end - start) * 0.35)), 0, 1)`, written as `--k` only when it has moved by more than 0.008.
+  - Band one opens settled: `k = Math.max(scrollK, loadK)`, where `loadK` eases from 0 to 1 once after the page appears.
+- **Still mode uses the same loop.** It writes the smoothed progress as `--p` on the stage and the stills read it in CSS (`transform: scale(calc(1 + 0.06 * var(--p)))` and similar). No video code is loaded at all.
+- **Where the CSS lives.** The scrims, the text-shadow token and the entrance rules use `calc()` on custom properties, so they go in one stylesheet or CSS module for the hero, using the theme tokens. Do not force them into long arbitrary Tailwind classes.
+- **Scrim colours come from the brand.** The reference scrims use a near-black. Here they are built from the palette's dark tone at the same alphas, then re-audited for contrast.
+
 ### The static-hero gates (five conditions, identical in CSS and JS)
 
 Some visitors keep the static hero. Define the five strings once in `lib/hero-gates.ts` and mirror them character for character in one CSS block:
@@ -279,8 +311,20 @@ The gate is decided live. Subscribe to the `change` event of all five queries an
 
 - Each caption owns a band of progress. Every beat gets a fully visible plateau of roughly 80 to 130vh with eased ramps of about 20vh. Validate with the flick test (wheel steps of 120, 240 and 360px): readable for 5 to 6 normal flicks, never skippable at 360px. A failing beat is merged into a neighbour, never squeezed.
 - Four legibility layers over hero imagery, moving or still: a global base scrim, a per-band scrim that deepens with the band, a three-layer text shadow (off on buttons), and a chip backing for small labels. Audit the worst pixel under each band with scrims applied, across every still or frame that band sits on: at least 3.5 to 1.
-- Each band gets one entrance that echoes what the imagery is doing (scatter, drift-down, word-punch, blur-to-sharp, rise into a staged settle, or one invented for this hero). Transform and opacity only, scrubbed off `--k`, reversible on scroll-up. Band one opens settled through a one-time load ramp.
-- Split headline text once, with a seeded generator so offsets are identical on server and client. Keep the full sentence in a visually hidden span and mark the split copy `aria-hidden`.
+- Each band gets one entrance that echoes what the imagery is doing. Transform and opacity only, scrubbed off `--k`, reversible on scroll-up. Band one opens settled through a one-time load ramp. The menu, with CSS for each in `references/scrub-pipeline.md`:
+  - **Scatter.** Characters fly in from seeded random offsets. Echoes particles or fragments gathering.
+  - **Grid snap-align.** Characters slide in horizontally in reading order. Echoes things lining up.
+  - **Blur-to-sharp.** Two stacked copies crossfaded by opacity, the soft one with a static blur. Never animate `filter`. The entrance for a quiet beat.
+  - **Word-punch with overshoot.** Words scale past 1 and settle. Echoes an impact.
+  - **Word-by-word rise into a staged settle.** Headline, then subline, then the call to action. The proven ending.
+  - **Drift-down.** Words settle from above. Echoes a fall or a descent.
+  - **Approach-from-depth.** The line grows into place. Echoes a forward push.
+  - **Halves parting.** Two halves slide outward from the centre. Echoes doors or folds opening.
+  - **Weave.** Characters arrive alternately from above and below. Echoes strands crossing.
+  - Or one invented for this hero, on the same fixed engineering.
+- Choose entrances that suit the brand's register. A restrained brand uses the quiet ones (rise, blur-to-sharp, drift-down, approach) and small distances; scatter and punch are for louder subjects.
+- Tune a beat from its band data, never from the loop: `ramp` lengthens or shortens the assembly, `spread` sets the character stagger.
+- Split headline text once, in a pure function with a seeded generator, so the server-rendered markup and the client's are identical and hydration is clean. Keep the full sentence in a visually hidden span and mark the split copy `aria-hidden`.
 
 ### Motion around the hero
 
@@ -292,6 +336,42 @@ The gate is decided live. Subscribe to the `change` event of all five queries an
 - One living element per section at whisper level, paused off screen and on hidden tabs.
 - One designed interactive moment per site that lets the visitor perform the brand's idea. Releasing early eases back; reduced motion gets the final state at once.
 - No scroll hijacking. Native scrolling stays native; smoothness comes from the lerped hero and eased entrances. A smooth-scroll library is a dependency decision for the user.
+
+### Six motion pitfalls
+
+Each of these shipped as a real bug. They apply to any hand-written CSS animation, and the last lines give the Motion equivalents.
+
+1. **An entrance never plays.** A later rule won the cascade over its starting state. Scope start and end states under the container (`.card .part`, `.card.in .part`) and prove every entrance plays.
+2. **Hovers lag on later items of a staggered group.** The rule that zeroes `transition-delay` after the entrance is weaker than the `:nth-child` rules that set it. Make the cleanup match or beat them, then hover the second and third items to prove it.
+3. **A scroll-driven style stops responding.** The element also has an entrance animation with `forwards`, whose final value wins forever. Put the entrance on the parent and the dynamic style on a child.
+4. **A background loop snaps when it starts.** It has a positive delay. Use negative delays so every loop is mid-cycle at first paint.
+5. **A pause on a container does nothing.** `animation-play-state` is not inherited. Pause with one body class: `body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important }`, toggled on `visibilitychange`.
+6. **Hovers start snapping after a script runs.** JavaScript overwrote `el.style.transition`. Toggle a class or data attribute that declares the full transition instead.
+
+With Motion and Tailwind on this stack:
+
+- One system owns each property on each element. Do not put a Tailwind `transition` class on an element whose `transform` or `opacity` Motion animates; they fight and the result lags or snaps. Put the hover on a child, or let Motion own both.
+- The same parent and child split solves pitfall 3: a Motion entrance on the wrapper, the scroll-driven custom property on the element inside.
+- Stagger through variants on the parent, so no delay is left behind on the children after the entrance.
+- Loops written with Motion stop when off screen and when the tab is hidden, the same as CSS loops.
+
+### Design pitfalls that read as machine-made
+
+- **No two adjacent sections share a layout skeleton.**
+- **One signature element**, with the boldness spent there and everything else quiet.
+- **One environment.** A single fixed background layer behind the whole page (a very slow drift, a soft grain) so scrolling feels like moving through one place. At whisper level, inside the approved palette, cycling at 60 seconds or longer, and still under reduced motion.
+- **Emphasis in rare doses.**
+- **Default looks to avoid when there is no brand direction:** a cream canvas with a serif and a terracotta accent; near-black with acid green; near-black with warm amber and a high-contrast serif; hairline-border brutalism. They are banned as places to land by habit, not as subjects.
+- **An approved brand identity is never one of these pitfalls.** In this repository, Ponoane's ivory, navy and editorial serif direction is intentional and approved. Do not question it, soften it, or "correct" it toward something else. What keeps it from reading as generic is execution: typography treated as the main design element, generous and deliberate spacing, the signature element, distinct compositions per page, and no stock legal imagery.
+
+### Safe file editing
+
+- Change files with the editor tool, one exact replacement at a time. Never use shell find-and-replace (`sed`, `perl -pi`, PowerShell replace) on content, copy or component files; it can misread UTF-8 and corrupt every special character on the page.
+- If a script must write a file, read and write with explicit UTF-8, then check the special characters (quotation marks, ampersands, accented letters) afterwards.
+- Read a file before overwriting it, and never replace a whole file to change a few lines.
+- Copy that came from the Design Package is changed only in the content modules, and only on purpose.
+- Never edit the approved logo or brand files, and never edit the files in `references/`.
+- After any multi-file change, review the diff before reporting it, and confirm nothing outside the intended files moved.
 
 ### Tailwind and tokens
 
@@ -388,3 +468,5 @@ When the user is ready (the HOSTING GATE in Phase 10), present the options that 
 | Speed argument: "no framework, no backend" | Speed argument rests on real measurements of the production build |
 | Fictional-brand disclosure in the footer | Real businesses only get verified facts and marked placeholders |
 | Signup link for the original author's hosting partner programme | Removed; the user chooses any provider, later |
+| Six reference files, including `deploy.md` | Five kept unchanged in `references/`; `deploy.md` left out; `references/README.md` says what does not apply |
+| A list of banned looks applied to every site | Applied only where no brand direction exists; an approved identity always wins |
