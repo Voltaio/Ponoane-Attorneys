@@ -1,24 +1,24 @@
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
-import { Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
+import { ProfileFacts, Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
 import { Figure } from "@/components/ui/Figure";
 import { Fill } from "@/components/ui/Placeholder";
 import { RevealText } from "@/components/motion/RevealText";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Spine } from "@/components/motion/Spine";
 import { serviceFor, serviceMetadata } from "@/lib/service-page";
 
 const service = serviceFor("conveyancing", "timeline");
 export const metadata = serviceMetadata("conveyancing");
 
-/** Conveyancing, on ivory. Its device is a numbered vertical timeline with the beam as its spine. */
+/** Property law and conveyancing, on ivory. Its device is a numbered vertical timeline with the beam as its spine. */
 export default function ConveyancingPage() {
   return (
     <>
       <ServiceJsonLd service={service} />
       <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`} ghost={service.number}>
         <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
-          <RevealText as="h1" className="display display-xl" text={service.name} />
+          <RevealText as="h1" className="display display-xl max-w-[10ch]" text={service.name} />
           <p className="standfirst max-w-[36ch]">{service.definition}</p>
         </div>
       </PageHero>
@@ -61,6 +61,48 @@ export default function ConveyancingPage() {
         </div>
       </div>
 
+      {/* Where the firm has registered property: the places the profile names, set like a register. */}
+      <section data-ground="navy" className="section" aria-labelledby="registrations">
+        <span className="ghost right-[-0.04em] top-[0.08em]" aria-hidden="true">
+          BNG
+        </span>
+        <div className="wrap grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-20">
+          <Reveal>
+            <p className="label">The firm&rsquo;s record</p>
+            <RevealText id="registrations" className="display display-lg mt-6 max-w-[12ch]" text={service.registrations.heading} />
+            <p className="mt-8 max-w-[40ch]">{service.registrations.body}</p>
+          </Reveal>
+          <Stagger as="ul" className="md:pt-4">
+            {service.registrations.places.map((place, i) => (
+              <StaggerItem
+                as="li"
+                key={place}
+                className="grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-4 border-t border-ivory/25 py-5 last:border-b"
+              >
+                <span className="label">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display text-[clamp(1.5rem,2.8vw,2.5rem)] leading-[1.1]">{place}</span>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section data-ground="stone" className="section" aria-labelledby="estates">
+        <div className="wrap grid gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-end md:gap-20">
+          <div>
+            <p className="label">Estates</p>
+            <RevealText id="estates" className="display display-lg mt-6 max-w-[12ch]" text={service.estates.heading} />
+          </div>
+          <Reveal delay={0.15}>
+            <p className="max-w-[42ch] text-lg">{service.estates.body}</p>
+            <p className="mt-5 max-w-[46ch]">
+              <Fill value={service.estates.scope} block />
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <ProfileFacts service={service} ground="ivory" />
       <WhoFor service={service} ground="stone" />
       <Questions service={service} ground="ivory" />
       <ClosingCall />

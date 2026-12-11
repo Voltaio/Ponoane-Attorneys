@@ -35,7 +35,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${site.name}, ${site.city}`, template: `%s, ${site.shortName}` },
-  description: `${site.name}. A law firm in ${site.city}, ${site.province}: conveyancing, notarial services, litigation and labour law.`,
+  description: `${site.name}. A law firm in ${site.city}, ${site.province}, established in ${site.founded.year}: constitutional law, litigation, labour law, commercial law, property and notarial work.`,
   applicationName: site.shortName,
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: false, email: false, address: false },

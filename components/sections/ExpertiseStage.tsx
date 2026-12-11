@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { imagery, type ImageSlotId } from "@/content/imagery";
 import { services } from "@/content/services";
 import { isPending } from "@/content/types";
 
-/** The photograph that belongs to each practice area, once one is approved. */
+/** The photograph that belongs to a practice area, once one is approved. */
 const slotFor: Record<string, ImageSlotId> = {
   conveyancing: "conveyancing-documents",
   "notarial-services": "notarial-seal",
@@ -16,40 +16,70 @@ const slotFor: Record<string, ImageSlotId> = {
 };
 
 /**
- * The practice areas as an interactive index. On a wide screen the four names
- * sit beside a stage: resting the pointer on a name, or reaching it with the
- * keyboard, draws that area's panel up over the last. On a small screen the
- * stage is left out and each row carries its own line.
+ * The practice areas as an interactive index. On a wide screen the names sit
+ * beside a stage that is held in place: the stage follows the reader down the
+ * list, showing the area at the middle of the window, and answers the pointer
+ * or the keyboard at once. On a small screen the stage is left out and each
+ * row carries its own line.
  *
  * The stage repeats what the rows and the pages they open already say, so it
  * is hidden from screen readers; the rows themselves are ordinary links.
  */
 export function ExpertiseStage({ className = "" }: { className?: string }) {
   const [view, setView] = useState({ active: 0, prev: -1, live: false });
-  const show = (i: number) =>
-    setView((v) => (v.active === i ? { ...v, live: true } : { active: i, prev: v.active, live: true }));
-  const rest = () => setView((v) => ({ ...v, live: false }));
+  const list = useRef<HTMLUListElement>(null);
+  const pointing = useRef(false);
+
+  const show = (i: number, live: boolean) =>
+    setView((v) => (v.active === i ? { ...v, live } : { active: i, prev: v.active, live }));
+  const point = (i: number) => {
+    pointing.current = true;
+    show(i, true);
+  };
+  const rest = () => {
+    pointing.current = false;
+    setView((v) => ({ ...v, live: false }));
+  };
+
+  // Following the scroll: the row crossing the middle of the window takes the stage,
+  // unless the pointer or the keyboard is already on a row.
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const rows = Array.from(el.querySelectorAll<HTMLElement>(".stage-row"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (pointing.current) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) show(rows.indexOf(entry.target as HTMLElement), false);
+        }
+      },
+      { rootMargin: "-46% 0px -46% 0px" },
+    );
+    rows.forEach((row) => io.observe(row));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div className={`stage-grid ${className}`}>
-      <ul className="stage-list" data-live={view.live} onPointerLeave={rest}>
+      <ul ref={list} className="stage-list" data-live={view.live} onPointerLeave={rest}>
         {services.map((s, i) => (
           <li key={s.slug}>
             <Link
               href={`/expertise/${s.slug}`}
               className="stage-row"
               data-active={view.active === i}
-              onPointerEnter={() => show(i)}
-              onFocus={() => show(i)}
+              onPointerEnter={() => point(i)}
+              onFocus={() => point(i)}
               onBlur={rest}
             >
               <span className="xp-beam" aria-hidden="true" />
               <span className="label">{s.number}</span>
               <span>
-                <span className="stage-name display block text-[clamp(2.25rem,4.4vw,4.25rem)] leading-none">
+                <span className="stage-name display block text-[clamp(1.625rem,3vw,2.75rem)] leading-[1.04]">
                   {s.name}
                 </span>
-                <span className="stage-line mt-3 block max-w-[38ch]">{s.oneLine}</span>
+                <span className="stage-line mt-2 block max-w-[42ch]">{s.oneLine}</span>
               </span>
               <span className="stage-arrow justify-self-end text-xl" aria-hidden="true">
                 &rarr;
@@ -78,14 +108,14 @@ export function ExpertiseStage({ className = "" }: { className?: string }) {
               ) : null}
               <div className="flex items-start justify-between gap-6">
                 <span className="label">
-                  {s.number} · {s.name}
+                  {s.number} · {s.shortName}
                 </span>
                 <span className="stage-numeral">{s.number}</span>
               </div>
               <div className="stage-copy">
-                <p className="display display-md max-w-[26ch]">{s.definition}</p>
-                <ul className="mt-8">
-                  {s.whoFor.slice(0, 3).map((line) => (
+                <p className="display display-md max-w-[24ch]">{s.oneLine}</p>
+                <ul className="mt-7">
+                  {s.profile.slice(0, 2).map((line) => (
                     <li key={line} className="border-t border-ivory/20 py-3 text-[0.9375rem] leading-snug">
                       {line}
                     </li>

@@ -1,6 +1,7 @@
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
-import { Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
+import { ProfileFacts, Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
+import { DraftNote } from "@/components/ui/Placeholder";
 import { Reveal, Rule, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
 import { Figure } from "@/components/ui/Figure";
@@ -23,7 +24,7 @@ export default function NotarialPage() {
         <div className="wrap">
           <div className="flex items-baseline justify-between border-b border-navy pb-4">
             <h2 id="register" className="label">
-              Register of documents
+              What a notary attends to
             </h2>
             <p className="label" aria-hidden="true">
               {String(service.entries.length).padStart(2, "0")} entries
@@ -41,6 +42,9 @@ export default function NotarialPage() {
               </StaggerItem>
             ))}
           </Stagger>
+          <div className="mt-10">
+            <DraftNote>A general account of notarial work. For the firm to confirm which of these it offers</DraftNote>
+          </div>
         </div>
       </section>
 
@@ -57,6 +61,7 @@ export default function NotarialPage() {
         </div>
       </section>
 
+      <ProfileFacts service={service} ground="navy" />
       <WhoFor service={service} ground="ivory" />
       <Questions service={service} ground="stone" />
       <ClosingCall />

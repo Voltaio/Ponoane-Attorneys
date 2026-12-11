@@ -1,6 +1,7 @@
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
-import { Questions, ServiceJsonLd } from "@/components/sections/ServiceParts";
+import { ForumLine } from "@/components/sections/ForumLine";
+import { ProfileFacts, Questions, ServiceJsonLd } from "@/components/sections/ServiceParts";
 import { Beam } from "@/components/ui/Beam";
 import { Figure } from "@/components/ui/Figure";
 import { RevealText } from "@/components/motion/RevealText";
@@ -48,6 +49,28 @@ export default function LabourLawPage() {
         </div>
       </div>
 
+      <section data-ground="ivory" className="pb-[clamp(4rem,8vw,7rem)]" aria-labelledby="forums">
+        <div className="wrap">
+          <Reveal className="grid gap-6 border-t border-navy/25 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
+            <div>
+              <p className="label">The forums</p>
+              <h2 id="forums" className="display display-lg mt-6 max-w-[14ch]">
+                From the CCMA to the Labour Appeal Court.
+              </h2>
+            </div>
+            <p className="max-w-[42ch] md:justify-self-end">
+              The firm&rsquo;s profile records 25 years&rsquo; experience in the CCMA and the Labour Court, and some
+              reportable cases in the Labour Court and the Labour Appeal Court.
+            </p>
+          </Reveal>
+          <ForumLine
+            label="The labour forums in which the firm acts, in the order a dispute can climb them"
+            items={service.forums.map((name) => ({ name }))}
+            className="mt-12 md:mt-14"
+          />
+        </div>
+      </section>
+
       <div className="grid md:grid-cols-2">
         <SidePanel side={service.employers} ground="navy" />
         <SidePanel side={service.employees} ground="ivory" />
@@ -67,14 +90,18 @@ export default function LabourLawPage() {
         </div>
       </section>
 
-      <section data-ground="ivory" className="pt-[clamp(4rem,8vw,7rem)]">
-        <div className="wrap">
-          <h2 className="label">What we will need from you</h2>
-          <p className="mt-4 max-w-[52ch]">
-            <Fill value={service.needs} block />
-          </p>
-        </div>
-      </section>
+      <ProfileFacts service={service} ground="navy" />
+
+      {service.needs ? (
+        <section data-ground="ivory" className="pt-[clamp(4rem,8vw,7rem)]">
+          <div className="wrap">
+            <h2 className="label">What we will need from you</h2>
+            <p className="mt-4 max-w-[52ch]">
+              <Fill value={service.needs} block />
+            </p>
+          </div>
+        </section>
+      ) : null}
       <Questions service={service} ground="ivory" />
       <ClosingCall />
     </>

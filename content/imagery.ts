@@ -97,13 +97,13 @@ const statueSeal: Photo = {
  */
 export const imagery = {
   "home-firm": slot("home-firm", "editorial", "Home, the firm", "3 / 2", "a still life in stone and brass that rewards a close look", { photo: stillLife }),
-  "about-architecture": slot("about-architecture", "editorial", "About, band", "21 / 9", "a long view down a stone corridor or arcade, deep shadow, one source of daylight", { ratioSmall: "4 / 3" }),
+  "about-architecture": slot("about-architecture", "editorial", "About, before the stairway", "21 / 9", "a stone stairway rising towards daylight, seen from its foot, deep shadow, no people. The profile heads the firm's achievements 'walking up the stairway'", { ratioSmall: "4 / 3" }),
   "about-detail": slot("about-detail", "editorial", "About, margin", "4 / 5", "a close detail of a fountain pen, shallow focus", { photo: penDetail }),
-  "conveyancing-documents": slot("conveyancing-documents", "editorial", "Conveyancing", "3 / 2", "a title deed or bound documents with a brass key on a stone or timber surface, from above"),
+  "conveyancing-documents": slot("conveyancing-documents", "editorial", "Property law and conveyancing", "3 / 2", "a title deed or bound documents with a brass key on a stone or timber surface, from above"),
   "notarial-seal": slot("notarial-seal", "editorial", "Notarial services", "4 / 3", "a notarial seal about to be impressed, close, side light", { photo: statueSeal }),
-  "litigation-architecture": slot("litigation-architecture", "editorial", "Litigation", "21 / 9", "monumental columns or a stair in near darkness, light catching the edges", { ratioSmall: "4 / 3" }),
+  "litigation-architecture": slot("litigation-architecture", "editorial", "Civil litigation", "21 / 9", "the Supreme Court of Appeal in Bloemfontein, where the firm appears: the real building in early or late light, not a stock courthouse", { ratioSmall: "4 / 3" }),
   "labour-meeting": slot("labour-meeting", "editorial", "Labour law", "16 / 9", "an empty meeting table with two chairs in window light, no people, no screens", { ratioSmall: "4 / 3" }),
-  "contact-office": slot("contact-office", "firm", "Contact", "3 / 2", "the firm's own entrance or reception in Bloemfontein, early or late light"),
+  "contact-office": slot("contact-office", "firm", "Contact", "3 / 2", "Library House at 44 West Burger Street, or the firm's own entrance or reception on its first floor, early or late light"),
 } satisfies Record<string, ImageSlot>;
 
 export type ImageSlotId = keyof typeof imagery;

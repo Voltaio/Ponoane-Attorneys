@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -7,6 +8,7 @@ import { DraftNote, Fill } from "@/components/ui/Placeholder";
 import { Rule, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
 import { insights } from "@/content/insights";
+import { site } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,6 +21,8 @@ export const metadata: Metadata = pageMetadata({
 
 /** Insights, on ivory. A dated index like a journal's contents page, with no thumbnails. */
 export default function InsightsPage() {
+  // The section is switched off in content/site.ts until there are approved articles.
+  if (!site.features.insights) notFound();
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Insights", path: "/insights" }])} />

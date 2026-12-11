@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { OpeningSequence } from "@/components/hero/OpeningSequence";
 import {
   ExpertiseIndex,
+  FiguresBand,
   FirmSection,
   InsightsSection,
   LocationSection,
   PeopleSection,
+  VisionSection,
 } from "@/components/sections/HomeSections";
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { ButtonLink } from "@/components/ui/Button";
-import { Fill } from "@/components/ui/Placeholder";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { legalServiceJsonLd, pageMetadata } from "@/lib/seo";
@@ -18,7 +19,7 @@ import { services } from "@/content/services";
 
 export const metadata: Metadata = pageMetadata({
   title: `${site.name}, ${site.city}`,
-  description: `A law firm in ${site.city}, ${site.province}. Conveyancing, notarial services, litigation and labour law, handled with care.`,
+  description: `Attorneys, notaries and conveyancers in ${site.city}, ${site.province}, established in ${site.founded.year}. Constitutional law, litigation, labour law, commercial law, property and notarial work.`,
   path: "/",
   absoluteTitle: true,
 });
@@ -40,7 +41,7 @@ export default function HomePage() {
           </div>
           <div>
             <p className="lede" data-k="3">
-              <Fill value={intro.paragraph} block />
+              {intro.paragraph}
             </p>
             <div className="actions" data-k="4">
               <ButtonLink href={intro.primary.href} tone="on-champagne">
@@ -54,10 +55,12 @@ export default function HomePage() {
         </div>
         <span className="beam hero-beam" aria-hidden="true" />
       </OpeningSequence>
+      <FiguresBand />
       <ExpertiseIndex />
       <FirmSection />
       <PeopleSection />
-      <InsightsSection />
+      <VisionSection />
+      {site.features.insights ? <InsightsSection /> : null}
       <LocationSection />
       <ClosingCall />
     </>

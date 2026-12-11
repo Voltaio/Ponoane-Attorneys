@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LocationPlate } from "@/components/sections/LocationPlate";
-import { AddressLines, EmailLink, TelephoneLink } from "@/components/ui/ContactLines";
+import { AddressLines, EmailLink, PostalLines, TelephoneLink } from "@/components/ui/ContactLines";
 import { Figure } from "@/components/ui/Figure";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -45,8 +45,8 @@ export default function ContactPage() {
         <aside data-ground="stone" aria-label="Contact details">
           <div className="px-[var(--gutter)] pb-20 pt-16 md:pt-[calc(var(--header-h)+clamp(3rem,7vw,6rem))]">
             <h2 className="label">The office</h2>
-            <address className="mt-8 grid gap-6 not-italic">
-              <p>
+            <address className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 not-italic">
+              <p className="col-span-2">
                 <span className="label mb-1 block">Address</span>
                 <AddressLines />
               </p>
@@ -55,10 +55,22 @@ export default function ContactPage() {
                 <TelephoneLink />
               </p>
               <p>
+                <span className="label mb-1 block">Fax</span>
+                {contact.fax}
+              </p>
+              <p className="col-span-2">
                 <span className="label mb-1 block">Email</span>
                 <EmailLink />
               </p>
               <p>
+                <span className="label mb-1 block">Post</span>
+                <PostalLines />
+              </p>
+              <p>
+                <span className="label mb-1 block">Ask for</span>
+                {contact.person}
+              </p>
+              <p className="col-span-2">
                 <span className="label mb-1 block">Hours</span>
                 <Fill value={contact.officeHours} />
               </p>

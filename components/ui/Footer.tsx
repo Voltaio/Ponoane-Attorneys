@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { AddressLines, EmailLink, TelephoneLink } from "@/components/ui/ContactLines";
+import { AddressLines, EmailLink, PostalLines, TelephoneLink } from "@/components/ui/ContactLines";
 import Link from "next/link";
 import { footerLegal, primaryNav } from "@/content/navigation";
 import { services } from "@/content/services";
@@ -24,7 +24,7 @@ export function Footer() {
           />
         </Link>
 
-        <div className="grid gap-10 sm:grid-cols-[1fr_1fr_1.45fr]">
+        <div className="grid gap-10 sm:grid-cols-[0.8fr_1.25fr_1.45fr]">
           <nav aria-label="Footer">
             <h2 className="label opacity-80">Navigation</h2>
             <ul className="mt-4 space-y-1">
@@ -43,7 +43,7 @@ export function Footer() {
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/expertise/${s.slug}`} className="inline-flex min-h-9 items-center">
-                    <span className="link">{s.name}</span>
+                    <span className="link">{s.shortName}</span>
                   </Link>
                 </li>
               ))}
@@ -56,7 +56,11 @@ export function Footer() {
                 <AddressLines />
               </p>
               <p>
-                <TelephoneLink />
+                <PostalLines />
+              </p>
+              <p>
+                Tel <TelephoneLink />
+                <span className="block">Fax {site.contact.fax}</span>
               </p>
               <p>
                 <EmailLink />
@@ -68,7 +72,7 @@ export function Footer() {
 
       <div className="wrap flex flex-col gap-4 border-t border-ivory/15 py-8 text-sm md:flex-row md:items-center md:justify-between">
         <p>
-          &copy; {new Date().getFullYear()} {site.name}
+          &copy; {new Date().getFullYear()} {site.legalName}
         </p>
         <p className="max-w-[60ch]">
           <Fill value={legal.registrations} />

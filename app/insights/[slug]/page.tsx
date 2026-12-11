@@ -35,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function InsightPage({ params }: Props) {
   const { slug } = await params;
   const article = getInsight(slug);
-  if (!article) notFound();
+  // The section is switched off in content/site.ts until there are approved articles.
+  if (!article || !site.features.insights) notFound();
   const service = getService(article.serviceSlug);
   const date = confirmed(article.date);
   const { Body } = article;

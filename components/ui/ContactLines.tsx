@@ -13,6 +13,19 @@ export function AddressLines({ className = "" }: { className?: string }) {
   );
 }
 
+/** The firm's postal address, one line each. */
+export function PostalLines({ className = "" }: { className?: string }) {
+  return (
+    <span className={className}>
+      {site.contact.postalLines.map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /** The telephone number as a link that dials. */
 export function TelephoneLink({ className = "link" }: { className?: string }) {
   const { telephone, telephoneE164 } = site.contact;
