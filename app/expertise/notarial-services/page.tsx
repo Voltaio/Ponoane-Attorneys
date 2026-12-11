@@ -1,0 +1,59 @@
+import { ClosingCall } from "@/components/sections/ClosingCall";
+import { PageHero } from "@/components/sections/PageHero";
+import { Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { serviceFor, serviceMetadata } from "@/lib/service-page";
+
+const service = serviceFor("notarial-services", "ledger");
+export const metadata = serviceMetadata("notarial-services");
+
+/** Notarial services, on stone. Its device is a ledger: document types in a two-column register. */
+export default function NotarialPage() {
+  return (
+    <>
+      <ServiceJsonLd service={service} />
+      <PageHero ground="stone" label={`${service.number} Expertise · ${service.name}`}>
+        <h1 className="display display-xl mt-8 max-w-[10ch]">{service.name}</h1>
+        <p className="standfirst mt-10 max-w-[44ch] md:ml-auto">{service.definition}</p>
+      </PageHero>
+
+      <section data-ground="stone" className="pb-[clamp(5rem,11vw,10rem)]" aria-labelledby="register">
+        <div className="wrap">
+          <div className="flex items-baseline justify-between border-b border-navy pb-4">
+            <h2 id="register" className="label">
+              Register of documents
+            </h2>
+            <p className="label" aria-hidden="true">
+              {String(service.entries.length).padStart(2, "0")} entries
+            </p>
+          </div>
+          <Stagger as="ol" className="grid md:grid-cols-2 md:gap-x-16">
+            {service.entries.map((entry, i) => (
+              <StaggerItem as="li" key={entry.document} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-navy/25 py-7">
+                <span className="label pt-2">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="display display-sm">{entry.document}</h3>
+                  <p className="mt-2 max-w-[44ch]">{entry.note}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* The one champagne band this page is allowed: documents going abroad. */}
+      <section data-ground="champagne" aria-labelledby="abroad">
+        <div className="wrap grid gap-8 py-[clamp(4rem,8vw,7rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center md:gap-20">
+          <h2 id="abroad" className="display display-lg max-w-[12ch]">
+            Documents going abroad.
+          </h2>
+          <p className="max-w-[48ch] text-lg">{service.abroad}</p>
+        </div>
+      </section>
+
+      <WhoFor service={service} ground="ivory" />
+      <Questions service={service} ground="stone" />
+      <ClosingCall />
+    </>
+  );
+}

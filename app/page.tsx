@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { OpeningSequence } from "@/components/hero/OpeningSequence";
+import {
+  ExpertiseIndex,
+  FirmSection,
+  InsightsSection,
+  LocationSection,
+  PeopleSection,
+} from "@/components/sections/HomeSections";
+import { ClosingCall } from "@/components/sections/ClosingCall";
+import { ButtonLink } from "@/components/ui/Button";
+import { Fill } from "@/components/ui/Placeholder";
+import { home } from "@/content/home";
+import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: `${site.name}, ${site.city}`,
+  description: `A law firm in ${site.city}, ${site.province}. Conveyancing, notarial services, litigation and labour law, handled with care.`,
+  path: "/",
+  absoluteTitle: true,
+});
+
+export default function HomePage() {
+  const { intro } = home;
+  return (
+    <>
+      <OpeningSequence>
+        <div className="hero-intro-grid">
+          <div>
+            <p className="label" data-k="1">
+              {intro.label}
+            </p>
+            <h1 className="display display-xl" data-k="2">
+              {intro.headline}
+            </h1>
+          </div>
+          <div>
+            <p className="lede" data-k="3">
+              <Fill value={intro.paragraph} block />
+            </p>
+            <div className="actions" data-k="4">
+              <ButtonLink href={intro.primary.href} tone="on-champagne">
+                {intro.primary.label}
+              </ButtonLink>
+              <ButtonLink href={intro.secondary.href} tone="on-champagne" variant="outline">
+                {intro.secondary.label}
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+        <span className="beam hero-beam" aria-hidden="true" />
+      </OpeningSequence>
+      <ExpertiseIndex />
+      <FirmSection />
+      <PeopleSection />
+      <InsightsSection />
+      <LocationSection />
+      <ClosingCall />
+    </>
+  );
+}

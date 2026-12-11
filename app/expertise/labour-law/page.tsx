@@ -1,0 +1,74 @@
+import { ClosingCall } from "@/components/sections/ClosingCall";
+import { PageHero } from "@/components/sections/PageHero";
+import { Questions, ServiceJsonLd } from "@/components/sections/ServiceParts";
+import { Beam } from "@/components/ui/Beam";
+import { Fill } from "@/components/ui/Placeholder";
+import { Reveal } from "@/components/motion/Reveal";
+import type { Side } from "@/content/services";
+import { serviceFor, serviceMetadata } from "@/lib/service-page";
+
+const service = serviceFor("labour-law", "split");
+export const metadata = serviceMetadata("labour-law");
+
+function SidePanel({ side, ground }: { side: Side; ground: "ivory" | "navy" }) {
+  return (
+    <div data-ground={ground} className="px-[var(--gutter)] py-[clamp(4rem,8vw,7rem)]">
+      <Reveal className="mx-auto max-w-[34rem]">
+        <h2 className="display display-lg">{side.heading}</h2>
+        <p className="mt-6 max-w-[40ch]">{side.intro}</p>
+        <ul className="mt-10">
+          {side.items.map((item) => (
+            <li key={item} className="border-t border-current/25 py-4 last:border-b">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </div>
+  );
+}
+
+/** Labour law. Its device is a split page: employers on one side, employees on the other, meeting at shared time limits. */
+export default function LabourLawPage() {
+  return (
+    <>
+      <ServiceJsonLd service={service} />
+      <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`}>
+        <div className="mt-8 text-center">
+          <h1 className="display display-xl">{service.name}</h1>
+          <p className="standfirst mx-auto mt-8 max-w-[44ch]">{service.definition}</p>
+        </div>
+      </PageHero>
+
+      <div className="grid md:grid-cols-2">
+        <SidePanel side={service.employers} ground="navy" />
+        <SidePanel side={service.employees} ground="ivory" />
+      </div>
+
+      {/* Where the two sides meet: the same clock runs for both. */}
+      <section data-ground="stone" aria-labelledby="time-limits">
+        <div className="wrap py-[clamp(4rem,8vw,7rem)] text-center">
+          <Beam className="mx-auto max-w-[40rem]" />
+          <p className="label mt-10">Common to both sides</p>
+          <h2 id="time-limits" className="display display-lg mx-auto mt-6 max-w-[16ch]">
+            The time limits are short.
+          </h2>
+          <p className="mx-auto mt-8 max-w-[54ch] text-left">
+            <Fill value={service.timeLimits} block />
+          </p>
+        </div>
+      </section>
+
+      <section data-ground="ivory" className="pt-[clamp(4rem,8vw,7rem)]">
+        <div className="wrap">
+          <h2 className="label">What we will need from you</h2>
+          <p className="mt-4 max-w-[52ch]">
+            <Fill value={service.needs} block />
+          </p>
+        </div>
+      </section>
+      <Questions service={service} ground="ivory" />
+      <ClosingCall />
+    </>
+  );
+}

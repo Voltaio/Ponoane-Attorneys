@@ -1,0 +1,381 @@
+/*
+  The homepage opening sequence.
+
+  The static hero below is the default and is what the server sends. The
+  scroll-directed sequence is layered on top of the same markup when
+  html[data-hero="armed"], which is decided live from the five conditions in
+  lib/hero-gates.ts:
+
+    1. (max-width: 720px)
+    2. (orientation: portrait) and (max-width: 1024px)
+    3. (orientation: portrait) and (pointer: coarse)
+    4. (orientation: landscape) and (pointer: coarse) and (max-height: 560px)
+    5. (prefers-reduced-motion: reduce)
+
+  A visitor who matches any one keeps the static hero.
+*/
+
+.hero {
+  --logo: 1;
+  --logo-y: 0px;
+  --cue: 1;
+  --iris: 0;
+  --zoom: 1;
+  --champ: 0;
+  --champ-core: 0;
+  --k1: 1;
+  --k2: 1;
+  --k3: 1;
+  --k4: 1;
+  --beam: 1;
+  --focus-x: 50%;
+  --focus-y: 40%;
+  position: relative;
+  background: var(--color-navy);
+  color: var(--color-ivory);
+}
+
+/* ------------------------------------------------------------ static hero */
+
+.hero-identity {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 1.5rem) var(--gutter) 4.5rem;
+  background: var(--color-navy);
+}
+
+/* The approved lockup, unmodified. Its three parts are three windows onto the
+   same file, so proportions and spacing are the original's by construction. */
+.lockup {
+  position: relative;
+  width: min(62vh, 35rem, 100%);
+  aspect-ratio: 2400 / 1620;
+}
+.lockup img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lockup .part-monogram {
+  clip-path: inset(0 0 46% 0);
+  animation: lockup-fade var(--dur-4) var(--ease-settle) both;
+}
+.lockup .part-wordmark {
+  clip-path: inset(54% 0 30% 0);
+  animation: lockup-wipe var(--dur-4) var(--ease-rest) 350ms both;
+}
+.lockup .part-descriptor {
+  clip-path: inset(70% 0 0 0);
+  animation: lockup-fade var(--dur-3) var(--ease-settle) 1000ms both;
+}
+@keyframes lockup-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lockup-wipe {
+  from {
+    clip-path: inset(54% 73% 30% 0);
+  }
+  to {
+    clip-path: inset(54% 0 30% 0);
+  }
+}
+
+.hero-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%);
+  display: none;
+  text-align: center;
+  color: var(--color-stone);
+}
+.hero-cue i {
+  display: block;
+  width: 1px;
+  height: 2.125rem;
+  margin: 0 auto 0.625rem;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.hero-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+.hero-frame {
+  position: relative;
+  aspect-ratio: 1376 / 768;
+  width: 100%;
+}
+.hero-frame > img,
+.hero-layers img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-layers {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.hero-layers[data-loaded="true"] {
+  opacity: 1;
+}
+/* Only this element ever rotates. Its origin is the hook inside the fist. */
+.hero-scales {
+  transform-origin: 49.13% 19.01%;
+  will-change: transform;
+}
+.hero-veil,
+.hero-champ {
+  display: none;
+}
+
+.hero-intro {
+  position: relative;
+  background: var(--color-champagne);
+  color: var(--color-navy);
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+}
+.hero-intro-grid {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 96rem;
+  margin-inline: auto;
+}
+.hero-intro h1 {
+  max-width: 9.5ch;
+  margin-top: 1.5rem;
+}
+.hero-intro .lede {
+  max-width: 44ch;
+}
+.hero-intro .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+}
+.hero-beam {
+  max-width: 96rem;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+}
+@media (min-width: 64rem) {
+  .hero-intro-grid {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 5rem;
+    align-items: end;
+  }
+}
+
+/* If the photograph cannot load, the hero is navy, then champagne. */
+.hero[data-photo="failed"] .hero-photo {
+  display: none;
+}
+
+/* Phones and portrait tablets: a composed, shorter static hero. The whole
+   statue and both pans stay in frame in a 4:5 crop from the centre. */
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse) {
+  .hero-identity {
+    min-height: 0;
+    padding: calc(var(--header-h) + 2.5rem) var(--gutter) 2.75rem;
+  }
+  .lockup {
+    width: min(17.5rem, 78%);
+  }
+  .hero-frame {
+    aspect-ratio: 4 / 5;
+    width: min(100%, calc(82svh * 4 / 5));
+    margin-inline: auto;
+  }
+  .hero-frame > img,
+  .hero-layers img {
+    object-position: 50.2% 50%;
+  }
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 18%;
+    background: linear-gradient(to bottom, transparent, var(--color-champagne));
+    pointer-events: none;
+  }
+}
+/* The swing layers assume the 4:5 crop fills the frame exactly. Where the
+   frame is height-limited the layers still align, because all three images
+   share one box and one object-position. */
+
+/* -------------------------------------------------- scroll-directed hero */
+
+html[data-hero="armed"] .hero {
+  height: 520vh;
+}
+html[data-hero="armed"] .hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+html[data-hero="armed"] .hero-photo,
+html[data-hero="armed"] .hero-identity,
+html[data-hero="armed"] .hero-intro {
+  position: absolute;
+  inset: 0;
+}
+html[data-hero="armed"] .hero-photo {
+  z-index: 0;
+}
+html[data-hero="armed"] .hero-frame {
+  --fw: max(100vw, calc(100vh * 1376 / 768));
+  position: absolute;
+  width: var(--fw);
+  height: calc(var(--fw) * 768 / 1376);
+  left: calc((100% - var(--fw)) / 2);
+  top: calc((100% - var(--fw) * 768 / 1376) * 0.3);
+  transform: scale(var(--zoom));
+  transform-origin: var(--focus-x) var(--focus-y);
+  will-change: transform;
+}
+/* Above about 1900px the 1376px photograph is not enlarged further. It sits
+   centred and its edges fall away into navy. */
+@media (min-width: 1900px) and (min-aspect-ratio: 16 / 10) {
+  html[data-hero="armed"] .hero-frame {
+    --fw: max(1900px, calc(100vh * 1376 / 768));
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+
+/* Navy opens like an iris centred on the scales. It never cross-fades, which
+   would turn both layers grey. */
+html[data-hero="armed"] .hero-veil,
+html[data-hero="armed"] .hero-champ {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+html[data-hero="armed"] .hero-veil {
+  --r: calc(var(--iris) * 118vmax - 22vmax);
+  background: radial-gradient(
+    circle at var(--focus-x) var(--focus-y),
+    rgb(23 41 67 / 0) var(--r),
+    var(--color-navy) calc(var(--r) + 22vmax)
+  );
+}
+html[data-hero="armed"] .hero[data-phase="identity"] .hero-veil {
+  background: var(--color-navy);
+}
+html[data-hero="armed"] .hero[data-phase="intro"] .hero-veil,
+html[data-hero="armed"] .hero[data-phase="identity"] .hero-champ {
+  display: none;
+}
+/* Champagne closes in from the edges. Nothing tints, filters or blurs the
+   photograph itself. */
+html[data-hero="armed"] .hero-champ {
+  --r: calc((1 - var(--champ)) * 96vmax - 26vmax);
+  background: radial-gradient(
+    circle at var(--focus-x) var(--focus-y),
+    rgb(180 154 112 / var(--champ-core)) var(--r),
+    var(--color-champagne) calc(var(--r) + 26vmax)
+  );
+  opacity: min(1, calc(var(--champ) * 40));
+}
+html[data-hero="armed"] .hero[data-phase="intro"] .hero-champ {
+  background: var(--color-champagne);
+}
+html[data-hero="armed"] .hero[data-photo="failed"] .hero-photo {
+  display: block;
+}
+html[data-hero="armed"] .hero[data-photo="failed"] .hero-frame {
+  visibility: hidden;
+}
+
+html[data-hero="armed"] .hero-identity {
+  z-index: 1;
+  min-height: 0;
+  background: transparent;
+  pointer-events: none;
+}
+html[data-hero="armed"] .lockup {
+  opacity: var(--logo);
+  transform: translateY(var(--logo-y));
+}
+html[data-hero="armed"] .hero-cue {
+  display: block;
+  opacity: var(--cue);
+}
+
+html[data-hero="armed"] .hero-intro {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  padding-block: calc(var(--header-h) + 1rem) 3.5rem;
+}
+html[data-hero="armed"] .hero[data-phase="identity"] .hero-intro,
+html[data-hero="armed"] .hero[data-phase="statue"] .hero-intro {
+  visibility: hidden;
+}
+html[data-hero="armed"] .hero-intro-grid {
+  width: 100%;
+}
+html[data-hero="armed"] .hero-beam {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 3.5rem;
+  margin: 0;
+  max-width: none;
+  width: auto;
+  opacity: var(--beam);
+}
+html[data-hero="armed"] .hero-intro [data-k="1"] {
+  opacity: var(--k1);
+  transform: translateY(calc((1 - var(--k1)) * 14px));
+}
+html[data-hero="armed"] .hero-intro [data-k="2"] {
+  opacity: var(--k2);
+  transform: translateY(calc((1 - var(--k2)) * 14px));
+}
+html[data-hero="armed"] .hero-intro [data-k="3"] {
+  opacity: var(--k3);
+  transform: translateY(calc((1 - var(--k3)) * 14px));
+}
+html[data-hero="armed"] .hero-intro [data-k="4"] {
+  opacity: var(--k4);
+  transform: translateY(calc((1 - var(--k4)) * 14px));
+}
+
+/* Before the engine reports in, an armed hero shows its first frame: navy and
+   the lockup. Nothing is ever blank. */
+html[data-hero="armed"] .hero:not([data-ready="true"]) .hero-veil {
+  background: var(--color-navy);
+}
+html[data-hero="armed"] .hero:not([data-ready="true"]) .hero-intro {
+  visibility: hidden;
+}
+
+/* Reduced motion: the static hero with no movement at all. */
+@media (prefers-reduced-motion: reduce) {
+  .lockup img {
+    animation: none !important;
+  }
+  .hero-layers {
+    display: none;
+  }
+}
