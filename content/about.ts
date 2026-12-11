@@ -1,17 +1,25 @@
+import { site } from "./site";
+
 /**
  * About the Firm. The story itself is in content/firm.ts, taken from the
  * company profile. What is here is the page's own framing: the opening line,
- * the margin labels and the search description. The opening line is proposed
- * copy built from two facts in the profile (January 2003, a one-man practice).
+ * the section headings and the search description.
  */
 export const about = {
-  label: "About the firm",
+  eyebrow: "About the firm",
   statement: "It began in January 2003 as a one-man practice.",
-  standfirst:
-    "It was founded with no financial support of any form. This is the story of what has been built since, in the firm's own account.",
+  standfirst: `${site.legalName} was built without financial backing of any kind. This is an account of what has been built: the firm, its purpose and the people it serves.`,
+  story: { eyebrow: "The origin of the firm", headline: "An independent firm, built where the Supreme Court of Appeal sits." },
+  vision: { eyebrow: "Vision and mission" },
+  record: {
+    eyebrow: "Track record",
+    headline: "Built on independence and discipline.",
+    line: "The firm describes its progress as walking up the stairway. These are the steps it counts.",
+  },
+  values: { eyebrow: "Our values", headline: "Absolute honesty, credibility and complete dedication." },
+  clients: { eyebrow: "Clientele" },
   meta: {
     title: "About the firm",
-    description:
-      "Ponoane Attorneys, Notaries & Conveyancers was established in Bloemfontein in January 2003 by Monise Jacob Ponoane. The firm's origin, vision, mission and achievements.",
+    description: `${site.legalName} was established in Bloemfontein in January 2003 by Monise Jacob Ponoane. The firm's origin, vision, mission, record and clients.`,
   },
 } as const;

@@ -4,15 +4,15 @@ import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef } from "react";
-import { primaryCta, primaryNav } from "@/content/navigation";
+import { isCurrent, primaryCta, primaryNav } from "@/content/navigation";
 import { site } from "@/content/site";
 import { Brand } from "@/components/ui/Brand";
 
 const settle = [0.22, 1, 0.36, 1] as const;
 
 /**
- * The phone menu: a full-screen navy panel with the five destinations set
- * large in the display face. Focus is held inside it while it is open, Escape
+ * The phone menu: a full-screen navy panel with the destinations set large
+ * in the display face. Focus is held inside it while it is open, Escape
  * closes it and the page behind does not scroll.
  */
 export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () => void; pathname: string }) {
@@ -86,8 +86,8 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
               animate="shown"
               variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } } }}
             >
-              {primaryNav.map((item, i) => {
-                const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              {primaryNav.map((item) => {
+                const current = isCurrent(pathname, item.href);
                 return (
                   <m.li
                     key={item.href}
@@ -101,11 +101,10 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
                       href={item.href}
                       onClick={onClose}
                       aria-current={current ? "page" : undefined}
-                      className="flex items-baseline gap-5 py-4"
+                      className="flex items-center justify-between gap-5 py-4"
                     >
-                      <span className="label w-6 opacity-80">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="display text-[2.5rem] leading-none">{item.label}</span>
-                      {current ? <span className="label ml-auto opacity-80">Here</span> : null}
+                      <span className="display text-[2.375rem] leading-none">{item.label}</span>
+                      {current ? <span className="h-px w-7 bg-champagne" aria-hidden="true" /> : null}
                     </Link>
                   </m.li>
                 );
@@ -114,11 +113,11 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
           </nav>
 
           <div className="wrap shrink-0 pb-8 pt-10">
-            <Link href={primaryCta.href} onClick={onClose} className="btn label w-full" data-tone="on-navy">
+            <Link href={primaryCta.href} onClick={onClose} className="btn label w-full" data-tone="champagne">
               {primaryCta.label}
             </Link>
-            <p className="label mt-6 opacity-80">
-              {site.city}, {site.province}
+            <p className="caption mt-6">
+              {site.descriptor}, {site.city}
             </p>
           </div>
         </m.div>

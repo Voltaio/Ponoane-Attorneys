@@ -30,7 +30,7 @@ export const insights: readonly Insight[] = [
     standfirst: pending("standfirst, two lines, written with and approved by the firm"),
     date: pending("publication date"),
     topic: "Conveyancing",
-    serviceSlug: "conveyancing",
+    serviceSlug: "property-notaries-conveyancing",
     Body: PropertyTransfer,
   },
   {
@@ -39,7 +39,7 @@ export const insights: readonly Insight[] = [
     standfirst: pending("standfirst, two lines, written with and approved by the firm"),
     date: pending("publication date"),
     topic: "Notarial services",
-    serviceSlug: "notarial-services",
+    serviceSlug: "property-notaries-conveyancing",
     Body: NotaryOrCommissioner,
   },
   {
@@ -48,7 +48,7 @@ export const insights: readonly Insight[] = [
     standfirst: pending("standfirst, two lines, written with and approved by the firm"),
     date: pending("publication date"),
     topic: "Labour law",
-    serviceSlug: "labour-law",
+    serviceSlug: "labour-employment-law",
     Body: AfterDismissal,
   },
 ];

@@ -1,21 +1,20 @@
-import { pending, type Fact } from "./types";
-
 /**
- * Facts about the firm. Confirmed facts are plain values. Everything else is
- * pending(...) and shows on the site as a marked placeholder until the firm
- * supplies it. Replace a pending(...) with the confirmed value and the
- * placeholder disappears everywhere it is used.
+ * Facts about the firm. Every value here is confirmed: it comes from the
+ * firm's representative, Thabo Mabotsa, or from the firm's company profile
+ * (supplied by him on 11 December 2026). Where the two differ, his word wins.
  *
- * The authority for the firm's facts is its company profile ("Company Profile
- * for Ponoane Attorneys", supplied by Thabo Mabotsa on 11 December 2026).
- * Where a line below comes from it, the comment says so.
+ * Nothing unknown is shown on the site. What the firm has still to supply is
+ * kept in content/awaiting.ts and is never rendered.
  */
 export const site = {
   name: "Ponoane Attorneys, Notaries & Conveyancers",
   shortName: "Ponoane Attorneys",
   descriptor: "Attorneys, Notaries & Conveyancers",
-  /** Company profile, "The origin of the firm". */
-  legalName: "Ponoane Attorneys (Pty) Ltd",
+  /**
+   * The registered name, confirmed by Thabo Mabotsa on 11 December 2026. It
+   * is "Inc.", not the "(Pty) Ltd" that the company profile gives.
+   */
+  legalName: "Ponoane Attorneys Inc.",
   founder: "Monise Jacob Ponoane",
   founded: { year: 2003, month: "January", iso: "2003-01" },
   city: "Bloemfontein",
@@ -26,8 +25,8 @@ export const site = {
   language: "en-ZA",
 
   /**
-   * "draft" marks proposed copy as awaiting the firm's review wherever it
-   * appears. Set to "approved" once the firm has reviewed all copy.
+   * A record of where the copy stands. It is "draft" until the firm has
+   * reviewed all of it. No page that is switched on shows this status.
    */
   copyStatus: "draft" as "draft" | "approved",
 
@@ -47,13 +46,9 @@ export const site = {
   features: { insights: false as boolean, clientNames: true as boolean },
 
   /**
-   * Contact details. The address, telephone number and email address were
-   * confirmed by Thabo Mabotsa on 11 December 2026; the address is worded as
-   * he gave it (the company profile says "Suite 110, First Floor"). The
-   * postal address, fax number and contact person are from the company
-   * profile. The profile also lists two mobile numbers, which are left off
-   * the public site until the firm asks for them. Office hours and the map
-   * position are still pending.
+   * Contact details, exactly as Thabo Mabotsa supplied them on 11 December
+   * 2026, including the two contact persons and their mobile numbers, which
+   * he asked to have published. Nothing has been added to them.
    */
   contact: {
     /** The address as it is set on the page, one line each. */
@@ -63,33 +58,26 @@ export const site = {
     street: "44 West Burger Street",
     suite: "Room 110, 1st Floor",
     postalCode: "9301",
+    postalLines: ["P.O. Box 1445", "Bloemfontein"],
     telephone: "051 430 7700",
     /** The same number in international form, for links and structured data. */
     telephoneE164: "+27514307700",
-    email: "ponoaneattorneys@gmail.com",
-    postalLines: ["P.O. Box 1445", "Bloemfontein"],
     fax: "051 430 7701",
     faxE164: "+27514307701",
-    person: "Mr M.J. Ponoane",
+    /** The people to ask for. No role is given for either, because none was supplied. */
+    persons: [
+      { name: "Mr M.J. Ponoane", mobile: "083 381 3881", mobileE164: "+27833813881" },
+      { name: "Ms Keneuwe Ponoane", mobile: "083 863 3912", mobileE164: "+27838633912" },
+    ],
+    email: "ponoaneattorneys@gmail.com",
     /** Company profile, "Current physical location". */
     district: "Central Business District",
-    officeHours: pending("office hours") as Fact,
     /**
      * Opens the address in Google Maps in a new tab. Nothing from Google is
      * loaded until a visitor follows the link.
      */
     mapHref:
       "https://www.google.com/maps/search/?api=1&query=Library+House%2C+44+West+Burger+Street%2C+Bloemfontein%2C+9301",
-    /** Latitude and longitude, for an embedded map if one is ever wanted. */
-    geo: pending("map position, if an embedded map is wanted") as Fact<{ lat: number; lng: number }>,
-  },
-
-  legal: {
-    registrations: pending(
-      "registration details the firm must or wishes to display, for example Legal Practice Council and VAT numbers",
-    ) as Fact,
-    informationOfficer: pending("name and contact details of the firm's Information Officer") as Fact,
-    paiaManual: pending("link to the firm's access-to-information manual, if it has one") as Fact,
   },
 } as const;
 

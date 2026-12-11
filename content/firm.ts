@@ -2,39 +2,43 @@ import { site } from "./site";
 
 /**
  * The firm's story, taken from its company profile (supplied on 11 December
- * 2026). Nothing here is added to what the profile states. Its sentences have
- * been edited for grammar and length only, and the short titles are ours, so
- * the firm should read every line against the profile before the site is made
- * public. Three statements need particular care under the Legal Practice
- * Council's rules on advertising and are marked "For the firm to confirm".
+ * 2026). No fact here is added to what the profile states. Its sentences have
+ * been rewritten for clarity and the short titles are ours, so the firm
+ * should read every line against the profile before the site is made public.
+ * Statements that need particular care under the Legal Practice Council's
+ * rules on advertising carry `confirm: true` and are listed in
+ * content/awaiting.ts. Nothing on the page marks them.
+ *
+ * The registered name is the one the firm's representative confirmed,
+ * "Ponoane Attorneys Inc.", not the "(Pty) Ltd" of the profile.
  */
 export const firm = {
   origin: {
     heading: "The origin of the firm",
-    body: `${site.founder} established the firm in ${site.founded.month} ${site.founded.year}, under the name ${site.legalName}, Notaries and Conveyancers.`,
+    body: `The firm was established in ${site.founded.month} ${site.founded.year} by ${site.founder}. It practises today as ${site.legalName}, a firm of attorneys, notaries and conveyancers.`,
   },
 
   place: {
     heading: "Where it practises",
     body: [
-      `The practice is in the ${site.contact.district} of ${site.city}, on the first floor of ${site.contact.building} at ${site.contact.street}.`,
-      "Bloemfontein is where the Supreme Court of Appeal sits. Being based there, the firm has built professional relations with many law firms across South Africa, which trust it as their correspondent.",
+      `Its offices are in the ${site.contact.district} of ${site.city}, on the first floor of ${site.contact.building} at ${site.contact.street}.`,
+      "Bloemfontein is the seat of the Supreme Court of Appeal. Practising there has brought the firm working relationships with law firms throughout South Africa, which instruct it as their correspondent in the city.",
     ],
   },
 
   work: {
     heading: "The nature of its work",
-    body: "The firm conducts a variety of legal work for its clients: constitutional law and the Bill of Rights; civil litigation from the lower courts to the Supreme Court of Appeal; commercial, banking and insurance law; disciplinary proceedings; labour law; forensic investigation and legal compliance; environmental law and medico-legal rights; and property law, notarial work and conveyancing.",
+    body: "The practice is a broad one. It covers constitutional law and the Bill of Rights; civil litigation from the lower courts to the Supreme Court of Appeal; commercial, banking and insurance law; disciplinary proceedings; labour law; forensic investigation and legal compliance; environmental law and medico-legal rights; and property law, notarial practice and conveyancing.",
   },
 
   standing: {
-    heading: "Bankers and trust matters",
-    body: "The firm complies strictly with the Legal Practice Act in respect of its trust and business banking accounts, and has not been in breach of any requirement of its professional governing body.",
+    heading: "Trust and banking",
+    body: "The firm keeps its trust and business banking accounts in strict compliance with the Legal Practice Act, and has not been in breach of any requirement of its professional governing body.",
     people:
       "Its full-time employees are all registered with the essential benefits that South African employment law prescribes.",
   },
 
-  /** The profile words its vision as provisional: "(or any well construed vision)". */
+  /** The profile words its vision as provisional: "(or any well construed vision)". The firm should confirm it. */
   vision: {
     label: "The firm's vision",
     statement: "Leaders in bringing hope to the most marginalised sector of South African society.",
@@ -48,27 +52,27 @@ export const firm = {
     items: [
       {
         title: "Relationships that begin with education",
-        body: "To develop and sustain good and profitable attorney and client relationships with the individuals who come to the firm through its education efforts.",
+        body: "To build and sustain good and mutually rewarding attorney and client relationships with the people who come to the firm through its education efforts.",
       },
       {
         title: "Against marginalisation",
-        body: "To stand for and protect our clients' rights against any form of marginalisation and discrimination by any person.",
+        body: "To stand for our clients, and to protect their rights against marginalisation and discrimination in any form and by any person.",
       },
       {
         title: "The gains of democracy",
-        body: "To protect and defend, for our clients, the gains attained by the democratic processes in South Africa.",
+        body: "To protect and defend, for our clients, the gains that South Africa's democratic processes have secured.",
       },
       {
         title: "For a lifetime",
-        body: "To develop lifetime attorney and client relationships and to sustain them, to the best of our abilities, for the lifetime of our clients.",
+        body: "To form attorney and client relationships that last, and to sustain them, to the best of our abilities, for the lifetime of our clients.",
       },
       {
         title: "For ordinary people",
-        body: "To be the leader in South African society, and beyond the country, in bringing the benefits enjoyed by the elite to ordinary people on the street.",
+        body: "To lead, in South Africa and beyond it, in bringing to ordinary people on the street the benefits that the elite enjoy.",
       },
       {
         title: "The Constitution as our tool",
-        body: "To protect our clients' integrity, personalities, families and prosperity, using the Universal Bill of Rights and the South African Constitution as our major tool.",
+        body: "To protect our clients' integrity, personalities, families and prosperity, with the Bill of Rights and the South African Constitution as our major tool.",
       },
     ],
   },
@@ -80,36 +84,36 @@ export const firm = {
     items: [
       {
         title: "No outside funding",
-        body: "The firm was founded, established and grown with no financial support of any form. Every effort to secure funding to establish it was unsuccessful.",
+        body: "The firm was founded, established and grown without financial support of any kind. Its efforts to secure funding at the outset did not succeed, and it was built without it.",
       },
       {
         title: "From one to more than eight",
-        body: "It has grown from a one-man practice into a firm with more than eight full-time employees, all registered with the essential benefits the law prescribes.",
+        body: "From a one-man practice it has grown into a firm of more than eight full-time employees, each registered for the benefits that South African employment law prescribes.",
       },
       {
         title: "Self-sustaining",
-        body: "Excluded financially and economically from the corporate environment in South Africa, the firm has become self-sustaining without support from any sector.",
+        body: "Excluded financially and economically from South Africa's corporate environment, the firm has become self-sustaining without support from any sector.",
       },
       {
         title: "A trusted correspondent",
-        body: "Based where the Supreme Court of Appeal sits, it has built professional relations with many law firms, serving as their trusted correspondent throughout the country.",
+        body: "From its base at the seat of the Supreme Court of Appeal, the firm has built professional relationships with law firms across South Africa, which trust it as their correspondent.",
       },
       {
         title: "Corporate and municipal clients",
-        body: "It has made inroads into the corporate sector and acts for a number of corporate clients, among them several Free State municipalities.",
+        body: "It has made inroads into the corporate sector and acts for a number of corporate clients, several Free State municipalities among them.",
       },
       {
         title: "More than seven candidate attorneys trained",
-        body: "It has trained more than seven candidate attorneys. Some now direct their own firms. Others were recruited by the corporate sector on the strength of their training.",
+        body: "The firm has trained more than seven candidate attorneys. Some now direct firms of their own. Others were recruited into the corporate sector on the strength of that training.",
       },
       {
         title: "Conveyancing and notarial services",
-        body: "It counts itself among the very few black-owned firms that render conveyancing and notarial services in South Africa, and particularly in the Free State and the city of Bloemfontein.",
+        body: "It counts itself among the very few black-owned firms rendering conveyancing and notarial services in South Africa, and in the Free State and Bloemfontein in particular.",
         confirm: true,
       },
       {
         title: "Clients who return",
-        body: "It is regularly consulted and instructed on difficult, challenging and voluminous work, and prides itself on service that keeps its clients coming back.",
+        body: "The firm is regularly consulted and instructed on difficult, demanding and voluminous work, and prides itself on service that keeps its clients coming back.",
       },
       {
         title: "Honesty, credibility, dedication",
@@ -128,15 +132,15 @@ export const firm = {
     items: [
       {
         title: "Absolute honesty",
-        body: "The firm complies strictly with the Legal Practice Act in respect of its trust and business accounts.",
+        body: "In the advice the firm gives, and in its keeping of the money that clients entrust to it.",
       },
       {
         title: "Credibility",
-        body: "Law firms throughout the country trust it as their correspondent, and its clients keep coming back.",
+        body: "Earned with clients who return, and with the law firms throughout the country that trust it as their correspondent.",
       },
       {
         title: "Complete dedication",
-        body: "It sets out to sustain each relationship, to the best of its abilities, for the lifetime of the client.",
+        body: "To each client, for as long as the relationship lasts. The firm's mission speaks of the lifetime of its clients.",
       },
     ],
   },
@@ -148,8 +152,9 @@ export const firm = {
   clients: {
     label: "Who the firm acts for",
     heading: "From the person on the street to the municipality.",
-    intro:
-      "The profile names individuals, trade unions, companies and government among the firm's clients, and records these as some of them.",
+    intro: "The firm acts for individuals and families, trade unions, companies and the public sector. Its clients include the following.",
+    /** Set under the list of names. */
+    note: "Alongside its institutional clients, the firm acts for private individuals and families, and for law firms across South Africa as their correspondent in Bloemfontein.",
     named: [
       "Department of Human Settlement, Free State",
       "Department of Local Government and Housing",
@@ -174,14 +179,15 @@ export const firm = {
   },
 
   /**
-   * Figures the profile states. "More than eight" and "more than seven" are its
-   * words. The years of experience are as the profile records them for labour
-   * law and for litigation; the firm should confirm the figure is current.
+   * Figures the profile states, set as plain text. "More than eight" and "more
+   * than seven" are its words. The years of experience are as the profile
+   * records them for litigation and for labour law; the firm should confirm
+   * the figure is current.
    */
   figures: [
-    { value: site.founded.year, suffix: "", label: "Established", note: `${site.founded.month} ${site.founded.year}, in Bloemfontein`, count: false },
-    { value: 25, suffix: "", label: "Years' experience", note: "In litigation and in labour law, as the firm's profile records", count: true },
-    { value: 8, suffix: "+", label: "Full-time employees", note: "More than eight, from a one-man practice", count: true },
-    { value: 7, suffix: "+", label: "Candidate attorneys trained", note: "More than seven. Some now direct their own firms", count: true },
+    { figure: String(site.founded.year), label: "Established", note: `${site.founded.month} ${site.founded.year}, in the ${site.contact.district} of ${site.city}.` },
+    { figure: "25 years", label: "Experience", note: "Mr Ponoane's years in litigation and in labour law." },
+    { figure: "8+", label: "Full-time employees", note: "More than eight today, from a one-man practice." },
+    { figure: "7+", label: "Candidate attorneys trained", note: "More than seven. Some now direct their own firms." },
   ],
 } as const;

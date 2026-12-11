@@ -67,13 +67,13 @@ export default async function InsightPage({ params }: Props) {
           <TopZone tone="light" />
           <div className="wrap pb-[clamp(5rem,10vw,9rem)] pt-[calc(var(--header-h)+clamp(4rem,9vw,8rem))]">
             <div className="mx-auto max-w-[44rem]">
-              <p className="label">
+              <p className="small text-quiet">
                 <Link href="/insights" className="link">Insights</Link> · {article.topic} · <Fill value={article.date} />
               </p>
               <h1 className="display mt-8 text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">
                 {article.title}
               </h1>
-              <p className="standfirst mt-8">
+              <p className="lead mt-8">
                 <Fill value={article.standfirst} block />
               </p>
               <hr className="rule mt-12" />
@@ -93,17 +93,17 @@ export default async function InsightPage({ params }: Props) {
         <div className="wrap grid gap-10 py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)_auto] md:items-start md:gap-16">
           {service ? (
             <Reveal>
-              <p className="label">Related area</p>
+              <p className="eyebrow">Related area</p>
               <p className="display display-md mt-3">
-                <Link href={`/expertise/${service.slug}`}>
+                <Link href={`/services/${service.slug}`}>
                   <span className="link">{service.name}</span>
                 </Link>
               </p>
             </Reveal>
           ) : null}
           {next && next.slug !== article.slug ? (
-            <Reveal delay={0.08}>
-              <p className="label">Next article</p>
+            <Reveal delay={80}>
+              <p className="eyebrow">Next article</p>
               <p className="display display-md mt-3 max-w-[24ch]">
                 <Link href={`/insights/${next.slug}`}>
                   <span className="link">{next.title}</span>

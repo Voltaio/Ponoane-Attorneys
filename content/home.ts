@@ -1,61 +1,69 @@
 import { site } from "./site";
 
 /**
- * Homepage copy. The headline is the one in the approved Design Package. The
- * introduction and the firm's story are drawn from the company profile; the
- * section headings are proposed copy. All of it awaits the firm's review.
+ * Homepage copy. The headline and the order of the page follow the reference
+ * the firm's brief names (11 December 2026). Every statement about the firm
+ * is drawn from its company profile; where the reference said more than the
+ * profile does, the profile's facts are used.
  */
 export const home = {
   intro: {
-    label: "Ponoane Attorneys, Notaries & Conveyancers · Bloemfontein",
-    headline: "A considered approach to the law.",
-    paragraph: `Established in ${site.city} in ${site.founded.month} ${site.founded.year} by ${site.founder}, the firm acts for individuals, trade unions, companies and municipalities, in forums from the CCMA to the Supreme Court of Appeal.`,
-    primary: { label: "Start a conversation", href: "/contact" },
-    secondary: { label: "Our expertise", href: "/expertise" },
+    eyebrow: `${site.city} · Established ${site.founded.month} ${site.founded.year}`,
+    headline: "Law requires more than answers. It requires perspective.",
+    /** The same headline, one sentence to a line. */
+    headlineLines: ["Law requires more than answers.", "It requires perspective."],
+    /** The registered name, with what the firm is. */
+    legalName: `${site.legalName} · ${site.descriptor}`,
+    paragraph: `Founded by ${site.founder} in ${site.founded.month} ${site.founded.year}, the firm practises in ${site.city}, the seat of the Supreme Court of Appeal. Its work runs from the Bill of Rights to the title deed: constitutional law and civil litigation, labour and commercial law, conveyancing and notarial practice.`,
+    primary: { label: "Discover the firm", href: "/about" },
+    secondary: { label: "Start a conversation", href: "/contact" },
   },
-  figures: {
-    label: `Since ${site.founded.month} ${site.founded.year}`,
-    headline: "From a one-man practice to a firm.",
-    line: "The firm was founded with no financial support of any form. It has sustained itself on its work ever since.",
-    link: { label: "The firm's story", href: "/about" },
-  },
-  expertise: {
-    label: "01 Expertise",
-    headline: "From the Bill of Rights to the title deed.",
-    line: "The firm's work runs from constitutional rights and the labour forums to the Deeds Office. Choose the field closest to what you need.",
-  },
-  firm: {
-    label: "02 The firm",
-    statement: "Absolute honesty, credibility and complete dedication.",
+  about: {
+    eyebrow: "About the firm",
+    headline: "An independent firm, built where the Supreme Court of Appeal sits.",
+    note: `${site.legalName} Established ${site.founded.month} ${site.founded.year}.`,
     paragraphs: [
-      "That is how the firm describes the way it renders its service. It is regularly consulted and instructed on difficult, challenging and voluminous work, and its clients keep coming back.",
-      "It practises where the Supreme Court of Appeal sits, and law firms across South Africa trust it as their correspondent there.",
+      `${site.founder} established the firm in ${site.founded.month} ${site.founded.year} as a one-man practice in the ${site.contact.district} of ${site.city}. It was founded without financial backing of any kind, and has sustained itself ever since.`,
+      "Today it is a practice of more than eight full-time staff. It acts for individuals and families, trade unions, companies, municipalities and provincial government departments, and for law firms across South Africa that rely on it as their correspondent in Bloemfontein.",
     ],
-    link: { label: "About the firm", href: "/about" },
+    links: [
+      { label: "The firm's story", href: "/about" },
+      { label: "Practice areas", href: "/services" },
+      { label: "Our people", href: "/our-people" },
+    ],
   },
-  people: {
-    label: "03 Our people",
+  practice: {
+    eyebrow: "Practice areas",
+    headline: "Eight disciplines of legal practice.",
+    line: "From the Bill of Rights to the title deed. Each practice area sets out what the work involves, whom it serves and how the firm can assist.",
+    link: { label: "All practice areas", href: "/services" },
+  },
+  leadership: {
+    eyebrow: "Leadership",
     link: { label: "Read his profile", href: "/our-people" },
   },
-  vision: {
-    label: "04 The firm's vision",
-    link: { label: "The mission behind it", href: "/about#mission" },
+  record: {
+    eyebrow: "Track record",
+    headline: "Built on independence and discipline.",
+    line: "More than two decades of growth without outside funding, of candidate attorneys trained, and of clients who return.",
+    link: { label: "The full record", href: "/about#record" },
+  },
+  clients: {
+    eyebrow: "Clientele",
+    headline: "From the person on the street to the municipality.",
+    link: { label: "Who the firm acts for", href: "/about#clients" },
+  },
+  closing: {
+    eyebrow: "Contact",
+    headline: "Start a conversation.",
+    line: "Tell us briefly what you need, and we will tell you how we can help.",
+    button: { label: "Start a Conversation", href: "/contact" },
+    notice:
+      "Sending an enquiry does not create an attorney and client relationship. Please do not send confidential documents through this website.",
   },
   insights: {
     label: "Insights",
     headline: "Plain answers to common questions.",
     link: { label: "All insights", href: "/insights" },
-  },
-  location: {
-    label: "05 Bloemfontein",
-    headline: "In the centre of Bloemfontein.",
-    line: `The practice is in the ${site.contact.district}, on the first floor of ${site.contact.building}.`,
-  },
-  closing: {
-    headline: "Start with a conversation.",
-    line: "Tell us briefly what you need and we will tell you how we can help.",
-    button: { label: "Start a conversation", href: "/contact" },
-    notice:
-      "Sending an enquiry does not create an attorney and client relationship. Please do not send confidential documents through this website.",
   },
 } as const;

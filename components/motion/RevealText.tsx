@@ -1,8 +1,4 @@
-"use client";
-
-import * as m from "motion/react-m";
-
-const settle = [0.22, 1, 0.36, 1] as const;
+import type { CSSProperties } from "react";
 
 /**
  * A headline that rises into place word by word from behind its own baseline.
@@ -12,45 +8,40 @@ const settle = [0.22, 1, 0.36, 1] as const;
  */
 export function RevealText({
   text,
-  as = "h2",
+  as: As = "h2",
   className,
   id,
   delay = 0,
+  measure,
 }: {
   text: string;
-  as?: "h1" | "h2" | "p";
+  as?: "h1" | "h2" | "h3" | "p";
   className?: string;
   id?: string;
+  /** Milliseconds to wait after entering. */
   delay?: number;
+  /** The widest the line may run, as a CSS length. */
+  measure?: string;
 }) {
-  const Tag = m[as];
   const words = text.split(" ");
   return (
-    <Tag
+    <As
       id={id}
       className={className}
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.045, delayChildren: delay } } }}
+      data-reveal="words"
+      style={{ ...(delay ? { "--d": `${delay}ms` } : null), ...(measure ? { maxWidth: measure } : null) } as CSSProperties}
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((word, i) => (
           <span key={`${word}-${i}`} className="reveal-word">
-            <m.span
-              className="reveal-word-inner"
-              variants={{
-                hidden: { y: "105%" },
-                shown: { y: "0%", transition: { duration: 0.9, ease: settle } },
-              }}
-            >
+            <span className="reveal-word-inner" style={{ "--i": i } as CSSProperties}>
               {word}
-            </m.span>
+            </span>
             {i < words.length - 1 ? " " : null}
           </span>
         ))}
       </span>
-    </Tag>
+    </As>
   );
 }

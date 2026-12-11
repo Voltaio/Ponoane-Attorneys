@@ -1,199 +1,208 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
 import { ClosingCall } from "@/components/sections/ClosingCall";
-import { ForumLine } from "@/components/sections/ForumLine";
-import { PortraitSlot } from "@/components/sections/HomeSections";
-import { JsonLd } from "@/components/ui/JsonLd";
-import { DraftNote, Fill, Placeholder } from "@/components/ui/Placeholder";
-import { Reveal, Stagger, StaggerItem, Wipe } from "@/components/motion/Reveal";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { Reveal } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
-import { Spine } from "@/components/motion/Spine";
-import { otherPractitioners, people, type Person } from "@/content/people";
-import { site } from "@/content/site";
-import { isPending, type Fact } from "@/content/types";
-import { absolute, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { ArrowLink } from "@/components/ui/Button";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { Plate } from "@/components/ui/Plate";
 import { TopZone } from "@/components/ui/TopZone";
+import { firm } from "@/content/firm";
+import { people } from "@/content/people";
+import { site } from "@/content/site";
+import { absolute, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-const lead = people[0];
+const director = people[0]!;
 
 export const metadata: Metadata = pageMetadata({
-  title: lead ? `${lead.name}, ${isPending(lead.role) ? "attorney" : lead.role}` : "Our people",
-  description:
-    "Monise Jacob Ponoane, Managing Director of Ponoane Attorneys in Bloemfontein: attorney since 1999, conveyancer since 2000 and notary public since 2004.",
+  title: `${director.name}, ${director.role}`,
+  description: `${director.name}, attorney, notary public and conveyancer in ${site.city}: admitted in 1999, founder of ${site.legalName} in ${site.founded.year}, with right of appearance in the High Court, the Supreme Court of Appeal and the Constitutional Court.`,
   path: "/our-people",
 });
 
-function Lines({ label, value }: { label: string; value: Fact<readonly string[]> }) {
-  return (
-    <div className="border-t border-ivory/25 py-6">
-      <h3 className="label">{label}</h3>
-      {isPending(value) ? (
-        <p className="mt-3">
-          <Placeholder block>{value.needed}</Placeholder>
-        </p>
-      ) : (
-        <ul className="mt-3 space-y-1.5">
-          {value.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
+const BNG_PLACES = [
+  "Mangaung (Botshabelo)",
+  "Bloemfontein (Heidedal)",
+  "Nala Local Municipality",
+  "Tswelopele Local Municipality",
+  "Metsimaholo Local Municipality",
+];
 
-function Block({ label, heading, children, id }: { label: string; heading: string; children: ReactNode; id: string }) {
-  return (
-    <section aria-labelledby={id} className="border-t border-ivory/25 py-[clamp(3.5rem,7vw,6rem)]">
-      <Reveal>
-        <p className="label">{label}</p>
-        <h2 id={id} className="display display-lg mt-5 max-w-[14ch]">
-          {heading}
-        </h2>
-      </Reveal>
-      <div className="mt-10">{children}</div>
-    </section>
-  );
-}
-
-function Profile({ person }: { person: Person }) {
-  return (
-    <article className="grid md:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)]">
-      <Wipe className="md:sticky md:top-[var(--header-h)] md:h-[calc(100svh-var(--header-h))]">
-        {isPending(person.portrait) ? (
-          <div className="h-full [&>.portrait-slot]:h-full [&>.portrait-slot]:md:aspect-auto">
-            <PortraitSlot name={person.name} />
-          </div>
-        ) : (
-          <Image
-            src={person.portrait.src}
-            alt={person.portrait.alt}
-            width={person.portrait.width}
-            height={person.portrait.height}
-            sizes="(min-width: 64rem) 50vw, 100vw"
-            className="h-full w-full object-cover"
-          />
-        )}
-      </Wipe>
-      <div className="px-[var(--gutter)] pb-10 pt-14 md:pl-[clamp(2.5rem,5vw,5rem)] md:pt-24">
-        <div className="max-w-[38rem]">
-          <p className="label">Our people</p>
-          <RevealText as="h1" className="display display-xl mt-6" text={person.name} />
-          <Reveal delay={0.25}>
-            <p className="label mt-7">
-              <Fill value={person.role} /> · {person.offices.join(", ")}
-            </p>
-          </Reveal>
-
-          <Reveal className="mt-12 grid gap-6" delay={0.1}>
-            {isPending(person.biography) ? (
-              <p>
-                <Placeholder block>{person.biography.needed}</Placeholder>
-              </p>
-            ) : (
-              person.biography.map((p, i) => (
-                <p key={p} className={i === 0 ? "standfirst" : undefined}>
-                  {p}
-                </p>
-              ))
-            )}
-          </Reveal>
-
-          <div className="mt-14">
-            <Lines label="Qualifications" value={person.qualifications} />
-            <Lines label="Admissions" value={person.admissions} />
-            <Lines label="Appointments" value={person.appointments} />
-            <Lines label="Practice areas" value={person.practiceAreas} />
-          </div>
-
-          <Block id="appearance" label="Right of appearance" heading="From the High Court to the Constitutional Court.">
-            <ForumLine
-              label="Courts in which Mr Ponoane has right of appearance"
-              rise={false}
-              flow="down"
-              items={person.appearance.map((name) => ({ name }))}
-            />
-          </Block>
-
-          <Block id="career" label="Career" heading="Durban, then Bloemfontein.">
-            <Spine>
-              <ol>
-                {person.career.map((step) => (
-                  <Reveal
-                    as="li"
-                    key={`${step.when}-${step.what}`}
-                    className="relative grid grid-cols-[1.125rem_minmax(0,1fr)] gap-6 pb-10 last:pb-0 md:gap-8"
-                  >
-                    <span className="relative mt-[0.55rem] block h-px w-[1.125rem] bg-ivory" aria-hidden="true" />
-                    <div>
-                      <p className="label">{step.when}</p>
-                      <h3 className="display display-sm mt-2">{step.what}</h3>
-                      {step.where ? <p className="mt-1">{step.where}</p> : null}
-                    </div>
-                  </Reveal>
-                ))}
-              </ol>
-            </Spine>
-          </Block>
-
-          <Block id="experience" label="Experience" heading="In years, as the firm records them.">
-            <Stagger as="ul">
-              {person.experience.map((row) => (
-                <StaggerItem as="li" key={row.field} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-6 gap-y-3 py-4">
-                  <span>{row.field}</span>
-                  <span className="display text-[clamp(1.75rem,3vw,2.5rem)] leading-none">
-                    {row.years}
-                    <span className="label ml-2 align-middle">years</span>
-                  </span>
-                  <span className="bar col-span-2" style={{ "--v": row.years / 25 } as CSSProperties} aria-hidden="true">
-                    <span />
-                  </span>
-                </StaggerItem>
-              ))}
-            </Stagger>
-            <div className="mt-8">
-              <DraftNote>Figures as given in the company profile. For the firm to confirm they are current</DraftNote>
-            </div>
-          </Block>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/** Our People, on navy. A portrait held in place beside the profile, which is built to grow from one person to several. */
+/**
+ * Our People. Mr Ponoane does not wish his photograph to appear on the
+ * website, so there is none here and no place held for one. He is presented
+ * in words, from the firm's company profile, with still-life and
+ * architectural plates from the campaign for atmosphere. Only he is
+ * profiled: the firm has named no other practitioner for the site.
+ */
 export default function OurPeoplePage() {
+  const [opening, ...rest] = director.biography;
+  // What he has built: three of the firm's achievements.
+  const built = [firm.achievements.items[0]!, firm.achievements.items[1]!, firm.achievements.items[5]!];
+
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Our People", path: "/our-people" }])} />
-      {lead ? (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: lead.name,
-            jobTitle: isPending(lead.role) ? undefined : lead.role,
-            worksFor: { "@type": "LegalService", name: site.name, url: absolute("/") },
-            alumniOf: "University of Durban-Westville",
-            url: absolute("/our-people"),
-          }}
-        />
-      ) : null}
-      <div data-ground="navy" className="relative pt-[var(--header-h)]">
-        <TopZone tone="dark" short />
-        {people.map((person) => (
-          <Profile key={person.slug} person={person} />
-        ))}
-        <div className="wrap border-t border-ivory/20 py-14">
-          <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-20">
-            <h2 className="label">The rest of the firm</h2>
-            <p className="max-w-[60ch]">
-              <Fill value={otherPractitioners} block />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: director.name,
+          jobTitle: director.role,
+          worksFor: { "@type": "LegalService", name: site.name, url: absolute("/") },
+          alumniOf: "University of Durban-Westville",
+          url: absolute("/our-people"),
+        }}
+      />
+
+      <header data-ground="ivory" className="relative">
+        <TopZone tone="light" />
+        <div className="wrap mast">
+          <p className="eyebrow">Leadership</p>
+          <h1 className="display display-xl mt-7 max-w-[22ch]">
+            {director.name} <em className="postnominal">BA LLB</em>
+          </h1>
+          <Reveal delay={150}>
+            <p className="lead mt-7 max-w-[40ch]">
+              {director.role} and senior partner. {director.offices.join(", ")}.
             </p>
+          </Reveal>
+        </div>
+      </header>
+
+      {/* The profile */}
+      <section data-ground="ivory" aria-label="Profile" className="pb-[clamp(4.5rem,9vw,8.5rem)]">
+        <div className="wrap grid gap-[clamp(2.5rem,6vw,5.5rem)] md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+          <div className="sticky-col">
+            <figure>
+              <Plate id="statutes" ratio="4 / 5" ratioSmall="4 / 3" sizes="(min-width: 64rem) 27rem, 100vw" priority />
+              <figcaption className="plate-note">
+                <span className="caption">BA and LLB, University of Durban-Westville.</span>
+              </figcaption>
+            </figure>
+            <h2 className="eyebrow mt-10">Right of appearance</h2>
+            <ul className="rows small mt-5">
+              {director.appearance.map((court) => (
+                <li key={court} className="flex gap-5 py-3">
+                  <span className="mt-[0.85em] h-px w-4 flex-none bg-champagne" aria-hidden="true" />
+                  {court}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            {opening ? (
+              <Reveal>
+                <p className="lead max-w-[38ch]">{opening}</p>
+              </Reveal>
+            ) : null}
+            <Reveal delay={100} className="body mt-8 max-w-[62ch]">
+              {rest.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </Reveal>
+
+            <h2 className="eyebrow mt-[clamp(3rem,5vw,4.5rem)]">Appointments</h2>
+            <ul className="rows mt-5">
+              {director.appointments.map((item, i) => (
+                <Reveal as="li" key={item} delay={i * 60} className="py-4">
+                  {item}
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Admissions and foundation */}
+      <section data-ground="stone" aria-labelledby="people-admissions" className="section">
+        <div className="wrap">
+          <SectionHead eyebrow="Admissions and foundation" title="From articles in Durban to a firm in Bloemfontein." id="people-admissions" measure="19ch" />
+          <ol className="timeline mt-[clamp(3rem,6vw,5rem)]">
+            {director.timeline.map((step, i) => (
+              <Reveal as="li" key={step.when} delay={i * 80}>
+                <p className="display display-sm">{step.when}</p>
+                <h3 className="mt-3 text-[0.9375rem] font-medium leading-snug">{step.title}</h3>
+                <p className="small text-quiet mt-1.5 max-w-[30ch]">{step.note}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* The Deeds Office */}
+      <section data-ground="ivory" aria-labelledby="people-deeds" className="section">
+        <div className="wrap grid items-center gap-[clamp(2.5rem,6vw,5.5rem)] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <Plate id="deedsDesk" ratio="4 / 3" sizes="(min-width: 64rem) 34rem, 100vw" />
+          <div>
+            <p className="eyebrow">Deeds Office, Bloemfontein</p>
+            <RevealText id="people-deeds" className="display display-lg mt-6" text="Homes registered in their owners' names." measure="15ch" />
+            <Reveal delay={140}>
+              <p className="mt-6 max-w-[52ch]">
+                Under BNG projects of the Department of Human Settlement, Mr Ponoane has attended to the registration of properties at the Deeds
+                Office in Bloemfontein for these places.
+              </p>
+              <ul className="rows small mt-7 max-w-[30rem]">
+                {BNG_PLACES.map((place) => (
+                  <li key={place} className="py-3">
+                    {place}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6">
+                <ArrowLink href="/services/property-notaries-conveyancing">Property law, notaries and conveyancing</ArrowLink>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section data-ground="ivory" aria-labelledby="people-experience" className="section rule-top">
+        <div className="wrap grid gap-[clamp(2.5rem,6vw,5.5rem)] md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+          <div>
+            <p className="eyebrow">Practice experience</p>
+            <RevealText id="people-experience" className="display display-lg mt-6" text="Twenty years and more in every field." measure="13ch" />
+            <Reveal delay={140}>
+              <p className="caption mt-6 max-w-[34ch]">His years of experience, field by field.</p>
+            </Reveal>
+          </div>
+          <ul className="rows md:mt-[3.25rem]">
+            {director.experience.map((item, i) => (
+              <Reveal as="li" key={item.field} delay={Math.min(i, 5) * 50} className="years">
+                <span>{item.field}</span>
+                <span className="years-figure">
+                  {item.years} <span className="sr-only">years</span>
+                </span>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* What he has built */}
+      <section data-ground="navy" aria-labelledby="people-built" className="section">
+        <div className="wrap">
+          <div className="grid items-end gap-[clamp(2.5rem,6vw,5.5rem)] md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+            <div>
+              <p className="eyebrow">His contribution to the firm</p>
+              <RevealText id="people-built" className="display display-lg mt-6" text="A firm built from one desk, without a backer." measure="15ch" />
+            </div>
+            <Plate id="sealStatue" ratio="16 / 10" sizes="(min-width: 64rem) 32rem, 100vw" />
+          </div>
+          <ul className="cells mt-[clamp(3rem,6vw,5rem)]" data-cols="3">
+            {built.map((item, i) => (
+              <Reveal as="li" key={item.title} delay={i * 70}>
+                <h3 className="display display-sm">{item.title}</h3>
+                <p className="small text-quiet mt-3 max-w-[42ch]">{item.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+          <div className="rule-top" />
+        </div>
+      </section>
+
       <ClosingCall />
     </>
   );

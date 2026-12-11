@@ -1,7 +1,8 @@
 /**
- * The homepage opening sequence, as approved in the Design Package (section 7).
- * Progress runs from 0 at the top of the page to 1 where the stage releases.
- * Every number is a starting point that the flick test may move.
+ * The homepage opening sequence: navy and the approved lockup, the statue,
+ * the champagne dissolve and the firm's introduction. Progress runs from 0 at
+ * the top of the page to 1 where the stage releases. Every number is a
+ * starting point that the flick test may move.
  */
 export type Range = readonly [start: number, end: number];
 
@@ -23,7 +24,6 @@ export const heroSequence = {
     [0.81, 0.88],
   ] as readonly Range[],
   introRisePx: 14,
-  beam: [0.84, 0.9] as Range,
   /** Where keyboard focus on the introduction brings the page to. */
   restAt: 0.92,
 } as const;

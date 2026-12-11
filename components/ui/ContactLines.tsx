@@ -26,26 +26,56 @@ export function PostalLines({ className = "" }: { className?: string }) {
   );
 }
 
-/** The telephone number as a link that dials. */
-export function TelephoneLink({ className = "link" }: { className?: string }) {
+/**
+ * The telephone number as a link that dials. The link is the tap target (the
+ * stylesheet makes it tall enough for a thumb on a touch screen) and the span
+ * inside it carries the underline, so the rule stays under the figures.
+ */
+export function TelephoneLink({ className = "" }: { className?: string }) {
   const { telephone, telephoneE164 } = site.contact;
   return (
-    <a href={`tel:${telephoneE164}`} className={className}>
-      {telephone}
+    <a href={`tel:${telephoneE164}`} className={`tap ${className}`}>
+      <span className="link">{telephone}</span>
     </a>
   );
 }
 
+/** The fax number. It is set as text: nobody dials a fax from a web page. */
+export function FaxNumber() {
+  return <>{site.contact.fax}</>;
+}
+
+/**
+ * The contact persons, each with a mobile number that dials. Only the names
+ * and numbers the firm supplied are shown; no role is given for either.
+ */
+export function ContactPersons({ className = "" }: { className?: string }) {
+  return (
+    <ul className={`contact-persons ${className}`}>
+      {site.contact.persons.map((person) => (
+        <li key={person.name}>
+          <span>{person.name}</span>
+          <a href={`tel:${person.mobileE164}`} className="tap" aria-label={`Call ${person.name} on ${person.mobile}`}>
+            <span className="link">{person.mobile}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** The email address as a link that opens the visitor's mail program. */
-export function EmailLink({ className = "link" }: { className?: string }) {
+export function EmailLink({ className = "" }: { className?: string }) {
   const { email } = site.contact;
   const at = email.indexOf("@");
   const local = email.slice(0, at);
   const domain = email.slice(at + 1);
   return (
-    <a href={`mailto:${email}`} className={`${className} [overflow-wrap:anywhere]`}>
-      {local}
-      <wbr />@{domain}
+    <a href={`mailto:${email}`} className={`tap ${className}`}>
+      <span className="link [overflow-wrap:anywhere]">
+        {local}
+        <wbr />@{domain}
+      </span>
     </a>
   );
 }

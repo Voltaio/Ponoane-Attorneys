@@ -1,130 +1,36 @@
-"use client";
-
-import * as m from "motion/react-m";
-import type { ReactNode } from "react";
-
-const settle = [0.22, 1, 0.36, 1] as const;
-const rest = [0.65, 0, 0.35, 1] as const;
+import type { CSSProperties, ReactNode } from "react";
 
 /**
- * A ruled line that draws itself from the left when it enters the viewport.
- * It sits on the top or bottom edge of its nearest positioned parent. Under
- * reduced motion it is simply there.
+ * The site's entrances. They are plain markup: an element carries
+ * `data-reveal`, the stylesheet holds it back, and RevealObserver marks it
+ * `data-seen` the first time it enters the window. Without JavaScript, or
+ * under reduced motion, everything is simply there.
  */
-export function Rule({ edge = "top", className = "" }: { edge?: "top" | "bottom"; className?: string }) {
-  return (
-    <m.span
-      aria-hidden="true"
-      className={`drawn-rule ${className}`}
-      data-edge={edge}
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 1.1, ease: rest }}
-    />
-  );
-}
+type Tag = "div" | "li" | "section" | "article" | "p" | "figure" | "dl" | "ul" | "ol" | "aside" | "header";
 
-/**
- * The site's one entrance: content rises 14px and fades in, once, when it
- * enters the viewport. Under reduced motion it is simply shown.
- */
+/** Content rises a few pixels and fades in, once, when it enters the window. */
 export function Reveal({
   children,
   delay = 0,
-  className = "",
-  as = "div",
-  rule = false,
+  className,
+  as: As = "div",
+  id,
 }: {
   children: ReactNode;
+  /** Milliseconds to wait after entering. Use steps of 70 to stagger siblings. */
   delay?: number;
   className?: string;
-  as?: "div" | "li" | "section" | "article";
-  /** Draw a hairline along the top edge as the block arrives. */
-  rule?: boolean;
+  as?: Tag;
+  id?: string;
 }) {
-  const Tag = m[as];
   return (
-    <Tag
-      className={rule ? `relative ${className}` : className}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.7, ease: settle, delay }}
-    >
-      {rule ? <Rule /> : null}
+    <As id={id} className={className} data-reveal="rise" style={delay ? ({ "--d": `${delay}ms` } as CSSProperties) : undefined}>
       {children}
-    </Tag>
+    </As>
   );
 }
 
-/** Children rise in sequence, 70ms apart. The stagger lives on the parent, so no delay is left on the children. */
-export function Stagger({
-  children,
-  className,
-  as = "div",
-}: {
-  children: ReactNode;
-  className?: string;
-  as?: "div" | "ul" | "ol";
-}) {
-  const Tag = m[as];
-  return (
-    <Tag
-      className={className}
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.07 } } }}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-export function StaggerItem({
-  children,
-  className,
-  as = "div",
-}: {
-  children: ReactNode;
-  className?: string;
-  as?: "div" | "li";
-}) {
-  const Tag = m[as];
-  return (
-    <Tag
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y: 14 },
-        shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: settle } },
-      }}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-/** An image or panel revealed by a straight upward wipe with a slight settle in scale. */
-export function Wipe({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <m.div
-      className={className}
-      style={{ overflow: "hidden" }}
-      initial={{ clipPath: "inset(100% 0 0 0)" }}
-      whileInView={{ clipPath: "inset(0% 0 0 0)" }}
-      viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-      transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
-    >
-      <m.div
-        style={{ height: "100%" }}
-        initial={{ scale: 1.04 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-        transition={{ duration: 1.1, ease: settle }}
-      >
-        {children}
-      </m.div>
-    </m.div>
-  );
+/** A hairline that draws itself from the left when it enters the window. */
+export function Rule({ className = "" }: { className?: string }) {
+  return <span aria-hidden="true" className={`block h-px w-full bg-[var(--hairline)] ${className}`} data-reveal="rule" />;
 }

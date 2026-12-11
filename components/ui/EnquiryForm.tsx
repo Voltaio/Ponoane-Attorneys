@@ -32,7 +32,7 @@ export function EnquiryForm() {
   if (state.status === "sent") {
     return (
       <div ref={done} tabIndex={-1} role="status" className="outline-none">
-        <p className="label">Enquiry sent</p>
+        <p className="eyebrow">Enquiry sent</p>
         <h2 className="display display-lg mt-6 max-w-[14ch]">Thank you. We have your message.</h2>
         <p className="mt-6 max-w-[48ch]">
           We will reply to the email address you gave. Sending an enquiry does not create an attorney and client
@@ -78,7 +78,7 @@ export function EnquiryForm() {
 
       <div className="grid gap-7 sm:grid-cols-2">
         <div className="field">
-          <label htmlFor="name" className="label">
+          <label htmlFor="name">
             Your name
           </label>
           <input
@@ -96,7 +96,7 @@ export function EnquiryForm() {
           {errorFor("name")}
         </div>
         <div className="field">
-          <label htmlFor="email" className="label">
+          <label htmlFor="email">
             Email address
           </label>
           <input
@@ -120,8 +120,8 @@ export function EnquiryForm() {
 
       <div className="grid gap-7 sm:grid-cols-2">
         <div className="field">
-          <label htmlFor="telephone" className="label">
-            Telephone <span className="normal-case tracking-normal">(optional)</span>
+          <label htmlFor="telephone">
+            Telephone <span className="font-normal text-quiet">(optional)</span>
           </label>
           <input
             id="telephone"
@@ -138,7 +138,7 @@ export function EnquiryForm() {
           {errorFor("telephone")}
         </div>
         <div className="field">
-          <label htmlFor="area" className="label">
+          <label htmlFor="area">
             What is it about?
           </label>
           {/* Keyed so the chosen option survives the reset React applies after a submission. */}
@@ -166,7 +166,7 @@ export function EnquiryForm() {
       </div>
 
       <div className="field">
-        <label htmlFor="message" className="label">
+        <label htmlFor="message">
           Your message
         </label>
         <textarea

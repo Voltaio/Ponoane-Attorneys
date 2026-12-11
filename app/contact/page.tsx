@@ -1,84 +1,101 @@
 import type { Metadata } from "next";
-import { LocationPlate } from "@/components/sections/LocationPlate";
-import { AddressLines, EmailLink, PostalLines, TelephoneLink } from "@/components/ui/ContactLines";
-import { Figure } from "@/components/ui/Figure";
+import { AddressLines, ContactPersons, EmailLink, MapLink, PostalLines, TelephoneLink } from "@/components/ui/ContactLines";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Plate } from "@/components/ui/Plate";
+import { TopZone } from "@/components/ui/TopZone";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealText } from "@/components/motion/RevealText";
 import { services } from "@/content/services";
-import { Fill } from "@/components/ui/Placeholder";
 import { site } from "@/content/site";
 import { breadcrumbJsonLd, legalServiceJsonLd, pageMetadata } from "@/lib/seo";
-import { TopZone } from "@/components/ui/TopZone";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Ponoane Attorneys, Bloemfontein",
-  description:
-    "Send an enquiry to Ponoane Attorneys, Notaries & Conveyancers in Bloemfontein. Tell us briefly what you need and we will tell you how we can help.",
+  title: `Contact ${site.legalName}, Bloemfontein`,
+  description: `Contact ${site.legalName} at Library House, 44 West Burger Street, Bloemfontein. Telephone ${site.contact.telephone}, or send an enquiry and we will tell you how we can help.`,
   path: "/contact",
   absoluteTitle: true,
 });
 
-/** Contact. No hero: the form is the page. Form on ivory at left, details and map on stone at right. */
+/** Contact: the firm's details at the left, the enquiry form in a stone panel at the right. */
 export default function ContactPage() {
   const { contact } = site;
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
       <JsonLd data={legalServiceJsonLd(services.map((s) => s.name))} />
-      <div className="relative grid md:min-h-svh md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <TopZone tone="light" />
-        <section data-ground="ivory" aria-labelledby="contact-heading">
-          <div className="px-[var(--gutter)] pb-20 pt-[calc(var(--header-h)+clamp(3rem,7vw,6rem))] md:pb-28">
-            <div className="max-w-[40rem] md:ml-auto md:mr-[clamp(0rem,4vw,4rem)]">
-              <p className="label">Contact</p>
-              <h1 id="contact-heading" className="display display-lg mt-6 max-w-[12ch]">
-                Start with a conversation.
-              </h1>
-              <p className="mt-6 max-w-[46ch]">Tell us briefly what you need and we will tell you how we can help.</p>
-              <div className="mt-12">
-                <EnquiryForm />
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <aside data-ground="stone" aria-label="Contact details">
-          <div className="px-[var(--gutter)] pb-20 pt-16 md:pt-[calc(var(--header-h)+clamp(3rem,7vw,6rem))]">
-            <h2 className="label">The office</h2>
-            <address className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 not-italic">
-              <p className="col-span-2">
-                <span className="label mb-1 block">Address</span>
-                <AddressLines />
+      <div data-ground="ivory" className="relative">
+        <TopZone tone="light" />
+        <div className="wrap mast grid gap-[clamp(3rem,6vw,5.5rem)] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <section aria-labelledby="contact-heading">
+            <p className="eyebrow">Contact</p>
+            <RevealText as="h1" id="contact-heading" className="display display-xl mt-7" text="Start a conversation." measure="10ch" />
+            <Reveal delay={150}>
+              <p className="mt-7 max-w-[44ch]">
+                Visit the office in central {site.city}, telephone, or write. Tell us briefly what you need, and we will tell you how we can help.
               </p>
-              <p>
-                <span className="label mb-1 block">Telephone</span>
-                <TelephoneLink />
-              </p>
-              <p>
-                <span className="label mb-1 block">Fax</span>
-                {contact.fax}
-              </p>
-              <p className="col-span-2">
-                <span className="label mb-1 block">Email</span>
-                <EmailLink />
-              </p>
-              <p>
-                <span className="label mb-1 block">Post</span>
-                <PostalLines />
-              </p>
-              <p>
-                <span className="label mb-1 block">Ask for</span>
-                {contact.person}
-              </p>
-              <p className="col-span-2">
-                <span className="label mb-1 block">Hours</span>
-                <Fill value={contact.officeHours} />
-              </p>
-            </address>
-            <LocationPlate className="mt-12" />
-            <Figure slot="contact-office" tone="ivory" sizes="(min-width: 64rem) 40vw, 100vw" className="mt-6" />
-          </div>
-        </aside>
+            </Reveal>
+
+            <div className="mt-10">
+              <Plate id="contactDesk" ratio="16 / 10" sizes="(min-width: 64rem) 34rem, 100vw" priority />
+            </div>
+
+            <dl className="contact-list small mt-10">
+              <div>
+                <dt>Office</dt>
+                <dd>
+                  <span className="block font-medium">{site.legalName}</span>
+                  <AddressLines />
+                  <MapLink className="link-label mt-1 !min-h-9 text-[0.8125rem] font-medium" />
+                </dd>
+              </div>
+              <div>
+                <dt>Postal address</dt>
+                <dd>
+                  <PostalLines />
+                </dd>
+              </div>
+              <div>
+                <dt>Direct enquiries</dt>
+                <dd>
+                  <span className="contact-pair">
+                    <span>Telephone</span>
+                    <TelephoneLink />
+                  </span>
+                  <span className="contact-pair">
+                    <span>Fax</span>
+                    <span>{contact.fax}</span>
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Contact persons</dt>
+                <dd>
+                  <ContactPersons />
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <EmailLink />
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section data-ground="stone" aria-labelledby="enquiry-heading" className="self-start p-[clamp(1.5rem,4vw,3rem)]">
+            <h2 id="enquiry-heading" className="display display-md">
+              Send an enquiry
+            </h2>
+            <p className="small text-quiet mt-3 max-w-[50ch]">
+              For individuals, companies, public bodies and correspondent attorneys. A few sentences are enough to begin.
+            </p>
+            <div className="rule-top mt-7 pt-8">
+              <EnquiryForm />
+            </div>
+          </section>
+        </div>
       </div>
     </>
   );

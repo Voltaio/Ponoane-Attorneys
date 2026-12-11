@@ -11,8 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/about",
-    "/expertise",
-    ...services.map((s) => `/expertise/${s.slug}`),
+    "/services",
+    ...services.map((s) => `/services/${s.slug}`),
     "/our-people",
     ...(site.features.insights ? ["/insights", ...insights.map((i) => `/insights/${i.slug}`)] : []),
     "/contact",

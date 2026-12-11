@@ -161,38 +161,54 @@
   position: relative;
   background: var(--color-champagne);
   color: var(--color-navy);
-  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  padding: clamp(4.5rem, 10vw, 8rem) var(--gutter);
 }
-.hero-intro-grid {
-  display: grid;
-  gap: 2.5rem;
-  max-width: 96rem;
+/* The introduction: one centred column, set like a title page. */
+.hero-intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 62rem;
   margin-inline: auto;
+  text-align: center;
 }
 .hero-intro h1 {
-  max-width: 9.5ch;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
+}
+/* One sentence to a line; a sentence wraps only where the screen is narrow. */
+.hero-intro h1 > span {
+  display: block;
+  text-wrap: balance;
+}
+.hero-intro .caption {
+  margin-top: 1.25rem;
+  color: inherit;
+}
+.hero-intro-rule {
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin-top: 2rem;
+  background: currentColor;
+  opacity: 0.55;
 }
 .hero-intro .lede {
-  max-width: 44ch;
+  max-width: 54ch;
+  margin-top: 2rem;
 }
 .hero-intro .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.75rem;
-  margin-top: 2rem;
+  justify-content: center;
+  gap: 0.25rem 2.5rem;
+  margin-top: 1.75rem;
 }
-.hero-beam {
-  max-width: 96rem;
-  margin: clamp(3rem, 6vw, 5rem) auto 0;
-}
-@media (min-width: 64rem) {
-  .hero-intro-grid {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 5rem;
-    align-items: end;
-  }
+
+/* Four marks at the foot of the stage, one for each movement of the opening.
+   Shown only while the sequence is scroll-directed. */
+.hero-rail {
+  display: none;
 }
 
 /* If the photograph cannot load, the hero is navy, then champagne. */
@@ -346,18 +362,41 @@ html[data-hero="armed"] .hero[data-phase="identity"] .hero-intro,
 html[data-hero="armed"] .hero[data-phase="statue"] .hero-intro {
   visibility: hidden;
 }
-html[data-hero="armed"] .hero-intro-grid {
+html[data-hero="armed"] .hero-intro-inner {
   width: 100%;
 }
-html[data-hero="armed"] .hero-beam {
+html[data-hero="armed"] .hero-rail {
   position: absolute;
-  left: var(--gutter);
   right: var(--gutter);
-  bottom: 3.5rem;
-  margin: 0;
-  max-width: none;
-  width: auto;
-  opacity: var(--beam);
+  bottom: 2.25rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  color: var(--color-ivory);
+  transition: color var(--dur-2) var(--ease-rest);
+  pointer-events: none;
+}
+html[data-hero="armed"] .hero-rail i {
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.32;
+  transform-origin: 0 50%;
+  transition:
+    opacity var(--dur-2) var(--ease-rest),
+    transform var(--dur-2) var(--ease-settle);
+}
+html[data-hero="armed"] .hero[data-stage="identity"] .hero-rail i:nth-child(1),
+html[data-hero="armed"] .hero[data-stage="statue"] .hero-rail i:nth-child(2),
+html[data-hero="armed"] .hero[data-stage="dissolve"] .hero-rail i:nth-child(3),
+html[data-hero="armed"] .hero[data-stage="intro"] .hero-rail i:nth-child(4) {
+  opacity: 1;
+  transform: scaleY(3);
+}
+html[data-hero="armed"] .hero[data-stage="dissolve"] .hero-rail,
+html[data-hero="armed"] .hero[data-stage="intro"] .hero-rail {
+  color: var(--color-navy);
 }
 html[data-hero="armed"] .hero-intro [data-k="1"] {
   opacity: var(--k1);

@@ -3,17 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { primaryCta, primaryNav } from "@/content/navigation";
+import { isCurrent, primaryCta, primaryNav } from "@/content/navigation";
 import { site } from "@/content/site";
 import { Brand } from "@/components/ui/Brand";
 import { MobileMenu } from "./MobileMenu";
 
-const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
-
 /**
- * The site header. Transparent over the top strip of a page (and over the
- * whole of the homepage sequence), then a quiet ivory bar. It slides away on the way down and returns the moment the
- * visitor scrolls up, so it never covers what they are reading.
+ * The site header: the wordmark at the left, the five destinations in the
+ * centre and the call to begin at the right.
+ *
+ * It has three states. Over a dark opening it is clear with ivory ink; while
+ * the homepage dissolve is champagne its ink is navy; everywhere else it is a
+ * quiet ivory bar over a hairline. It slides away on the way down a page and
+ * returns the moment the visitor scrolls up, so it never covers what they are
+ * reading.
  *
  * Scroll state is written straight to data attributes; only the menu is React state.
  */
@@ -36,7 +39,7 @@ export function Header() {
         ([entry]) => {
           header.dataset.solid = entry?.isIntersecting ? "false" : "true";
         },
-        { rootMargin: "-72px 0px 0px 0px" },
+        { rootMargin: "-68px 0px 0px 0px" },
       );
       io.observe(top);
     } else {
@@ -76,17 +79,17 @@ export function Header() {
   return (
     <>
       <header ref={ref} className="site-header" data-solid="false" data-hidden="false">
-        <div className="wrap flex h-full items-center justify-between gap-6">
+        <div className="wrap site-header-inner">
           <Link
             href="/"
-            className="mark -ml-2 inline-flex h-11 items-center px-2"
+            className="mark -ml-2 inline-flex h-11 items-center justify-self-start px-2"
             aria-label={`${site.shortName}, home`}
           >
             <Brand />
           </Link>
 
           <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-8 lg:gap-10">
+            <ul className="flex items-center gap-7 lg:gap-9">
               {primaryNav.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -101,24 +104,19 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href={primaryCta.href}
-              className="btn label hidden sm:inline-flex"
-              data-tone="current"
-              data-variant="outline"
-              style={{ minHeight: "2.75rem", paddingInline: "1.125rem" }}
-            >
+          <div className="flex items-center justify-self-end gap-2">
+            <Link href={primaryCta.href} className="btn label header-cta hidden sm:inline-flex" data-tone="current" data-variant="outline">
               {primaryCta.label}
             </Link>
             <button
               type="button"
-              className="label -mr-2 inline-flex h-11 items-center px-2 md:hidden"
+              className="menu-button md:hidden"
               aria-expanded={open}
               aria-controls="site-menu"
+              aria-label="Menu"
               onClick={() => setMenu({ open: true, at: pathname })}
             >
-              Menu
+              <i aria-hidden="true" />
             </button>
           </div>
         </div>

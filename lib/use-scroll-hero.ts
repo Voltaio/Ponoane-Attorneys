@@ -79,8 +79,11 @@ export function useScrollHero() {
         const k = smooth(range, p);
         put(`--k${i + 1}`, k.toFixed(3));
       });
-      put("--beam", smooth(seq.beam, p).toFixed(3));
       el.dataset.phase = p < seq.iris[0] ? "identity" : p < seq.champagne[1] ? "statue" : "intro";
+      // The four movements of the opening, for the marks at the foot of the stage.
+      const stage =
+        p < seq.iris[0] ? "identity" : p < seq.champagne[0] ? "statue" : p < seq.champagne[1] ? "dissolve" : "intro";
+      if (el.dataset.stage !== stage) el.dataset.stage = stage;
       html.style.setProperty("--hdr-mark", smooth(seq.headerMarkIn, p).toFixed(3));
       const ink = p >= seq.headerInkDarkAt ? "dark" : "light";
       if (html.dataset.ink !== ink) html.dataset.ink = ink;
@@ -155,6 +158,7 @@ export function useScrollHero() {
       written.forEach((_, name) => el.style.removeProperty(name));
       written.clear();
       delete el.dataset.phase;
+      delete el.dataset.stage;
       delete html.dataset.ink;
     };
 

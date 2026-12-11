@@ -130,6 +130,13 @@ export function OpeningSequence({ children }: { children: ReactNode }) {
         <div className="hero-intro" ref={intro}>
           {children}
         </div>
+
+        <div className="hero-rail" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
       </div>
     </section>
   );

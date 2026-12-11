@@ -22,3 +22,11 @@ export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 export const heroBootScript = `(function(){try{var d=document.documentElement,g=${JSON.stringify(
   HERO_GATES,
 )},m=g.map(function(q){return window.matchMedia(q)});function s(){if(window.__heroFailed){d.dataset.hero="static";return}d.dataset.hero=m.some(function(x){return x.matches})?"static":"armed"}s();m.forEach(function(x){x.addEventListener&&x.addEventListener("change",s)});window.addEventListener("load",function(){setTimeout(function(){if(!window.__heroReady&&document.querySelector("[data-hero-root]")){window.__heroFailed=true;s()}},5000)})}catch(e){document.documentElement.dataset.hero="static"}})();`;
+
+/**
+ * Runs in the document head before first paint. It marks the page as scripted
+ * so that the entrances in the stylesheet apply, and takes the mark away
+ * again if the site's own script has not reported in after four seconds, so
+ * that a failed download can never leave content held back.
+ */
+export const revealBootScript = `(function(){var d=document.documentElement;d.setAttribute("data-js","");setTimeout(function(){if(!window.__revealReady)d.removeAttribute("data-js")},4000)})();`;

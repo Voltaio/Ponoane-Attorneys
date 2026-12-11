@@ -1,5 +1,3 @@
-import { pending, type Fact } from "./types";
-
 export type CareerStep = { when: string; what: string; where?: string };
 export type Experience = { field: string; years: number };
 
@@ -8,32 +6,35 @@ export type Person = {
   name: string;
   /** How the person is referred to after the first mention. */
   shortName: string;
-  role: Fact;
+  role: string;
   /** The offices held, in the order the firm's name gives them. */
   offices: readonly string[];
   /** Two sentences, for the homepage. */
-  summary: Fact;
-  biography: Fact<readonly string[]>;
-  qualifications: Fact<readonly string[]>;
-  admissions: Fact<readonly string[]>;
+  summary: string;
+  biography: readonly string[];
+  qualifications: readonly string[];
+  admissions: readonly string[];
   appearance: readonly string[];
   appointments: readonly string[];
   career: readonly CareerStep[];
   experience: readonly Experience[];
-  practiceAreas: Fact<readonly string[]>;
-  portrait: Fact<{ src: string; width: number; height: number; alt: string }>;
+  practiceAreas: readonly string[];
+  /** The admissions and the founding, in order: the five dates the profile gives. */
+  timeline: readonly { when: string; title: string; note: string }[];
 };
 
 /**
  * Monise Jacob Ponoane, from the firm's company profile ("Our corporate
  * structure", "Profile of attorneys employed by the firm" and
- * "Specifications"). Every statement below is the profile's, put into the
- * third person and edited for grammar. Nothing has been added.
+ * "Specifications"). Every fact below is the profile's, put into the third
+ * person. Nothing has been added to it.
  *
- * Two things for the firm to confirm before the site is public: that the
- * years of experience are still current (they are given as the profile states
- * them), and the years in which the two degrees were awarded, if it wants
- * them shown.
+ * The years of experience are given as the profile states them; the firm
+ * should confirm that they are current (content/awaiting.ts).
+ *
+ * There is no photograph of Mr Ponoane on this site and no position for one.
+ * That is his wish (relayed by the firm's representative on 11 December
+ * 2026). He is presented through this copy alone. Do not add a portrait.
  */
 export const people: readonly Person[] = [
   {
@@ -43,13 +44,12 @@ export const people: readonly Person[] = [
     role: "Managing Director",
     offices: ["Attorney", "Notary Public", "Conveyancer"],
     summary:
-      "Mr Ponoane was admitted as an attorney in 1999 and founded the firm in January 2003. He has right of appearance in the High Court, the Supreme Court of Appeal and the Constitutional Court, and in the Labour Court and Labour Appeal Court.",
+      "Mr Ponoane was admitted as an attorney in 1999 and founded the firm in January 2003. He holds right of appearance in the High Court, the Supreme Court of Appeal and the Constitutional Court, and in the Labour Court and the Labour Appeal Court.",
     biography: [
-      "Monise Jacob Ponoane is the firm's Managing Director, its senior partner and one of its directors. He is an admitted attorney, a conveyancer and a notary public, with experience of presiding and adjudicating in different forums.",
-      "He read for both his BA and his LLB at the University of Durban-Westville, and began his articles of clerkship with Mtloli Mdledle & Partners in Durban in 1997. He was admitted as an attorney on 6 July 1999, as a conveyancer in September 2000 and as a notary public on 16 September 2004.",
-      "He served as Legal Officer to the Food and Allied Workers Union, a large national trade union, and practised with J. Surju Attorneys in Durban before establishing this firm. He represents individual employees at the CCMA and in bargaining councils, and practises in the Labour Court and Labour Appeal Court.",
-      "His practice takes in civil, commercial, labour and criminal litigation, notarial work and conveyancing, Road Accident Fund claims and the administration of estates. He currently has matters before the Labour Court and Labour Appeal Court, the High Court and the Supreme Court of Appeal, and acts in matters of municipal law.",
-      "He has attended to the registration of properties at the Deeds Office in Bloemfontein under BNG projects of the Department of Human Settlement, for Mangaung (Botshabelo), Bloemfontein (Heidedal) and the Nala, Tswelopele and Metsimaholo local municipalities.",
+      "Monise Jacob Ponoane is the founder, Managing Director and senior partner of Ponoane Attorneys Inc. An admitted attorney, conveyancer and notary public, he also has experience of presiding and adjudicating in different forums.",
+      "He read for his BA and his LLB at the University of Durban-Westville, and began his articles of clerkship with Mtloli Mdledle & Partners in Durban in 1997. He was admitted as an attorney on 6 July 1999, as a conveyancer in September 2000 and as a notary public on 16 September 2004.",
+      "Before establishing the firm he served as Legal Officer to the Food and Allied Workers Union, a large national trade union, and practised with J. Surju Attorneys in Durban. That grounding in labour law continues in his practice: he represents individual employees at the CCMA and in bargaining councils, and appears in the Labour Court and the Labour Appeal Court.",
+      "His practice takes in civil, commercial, labour and criminal litigation, notarial work and conveyancing, Road Accident Fund claims, the administration of estates and matters of municipal law. He currently has matters before the Labour Court and the Labour Appeal Court, the High Court and the Supreme Court of Appeal.",
     ],
     qualifications: ["BA, University of Durban-Westville", "LLB, University of Durban-Westville"],
     admissions: ["Attorney, 6 July 1999", "Conveyancer, September 2000", "Notary Public, 16 September 2004"],
@@ -94,12 +94,12 @@ export const people: readonly Person[] = [
       "Administration of estates",
       "Municipal law",
     ],
-    portrait: pending(
-      "portrait of Mr Ponoane from the firm. The company profile asks for a colour photograph, smiling. 4:5, at least 2000px on the long edge",
-    ),
+    timeline: [
+      { when: "1997", title: "Articles of clerkship", note: "Begun with Mtloli Mdledle & Partners in Durban." },
+      { when: "6 July 1999", title: "Admitted as an attorney", note: "After a BA and an LLB at the University of Durban-Westville." },
+      { when: "September 2000", title: "Admitted as a conveyancer", note: "The qualification required to transfer and register property." },
+      { when: "January 2003", title: "Founds the firm", note: "As a one-man practice in Bloemfontein, with no outside funding." },
+      { when: "16 September 2004", title: "Admitted as a notary public", note: "The third office in the firm's name." },
+    ],
   },
 ];
-
-export const otherPractitioners = pending(
-  "the firm's other directors and staff, with their roles. The company profile says Mr Ponoane is one of the directors and that the firm has more than eight full-time employees, but it profiles only him",
-);

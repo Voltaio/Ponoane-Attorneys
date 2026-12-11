@@ -57,8 +57,9 @@ export function breadcrumbJsonLd(trail: readonly { name: string; path: string }[
 
 /**
  * The firm as a legal service, for search engines. It carries only details the
- * firm has confirmed or its company profile states: name, founder, founding
- * date, address, telephone, fax, email and practice areas.
+ * firm has confirmed or its company profile states: name, registered name,
+ * founder, founding date, address, telephone, fax, email, the two contact
+ * persons and practice areas.
  */
 export function legalServiceJsonLd(areas: readonly string[]) {
   const { contact } = site;
@@ -74,6 +75,12 @@ export function legalServiceJsonLd(areas: readonly string[]) {
     telephone: contact.telephoneE164,
     faxNumber: contact.faxE164,
     email: contact.email,
+    contactPoint: contact.persons.map((person) => ({
+      "@type": "ContactPoint",
+      name: person.name,
+      telephone: person.mobileE164,
+      contactType: "enquiries",
+    })),
     address: {
       "@type": "PostalAddress",
       streetAddress: contact.streetAddress,
