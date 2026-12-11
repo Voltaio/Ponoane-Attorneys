@@ -3,6 +3,7 @@ import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
+import { RouteBeam } from "@/components/motion/RouteBeam";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { site } from "@/content/site";
 import { heroBootScript } from "@/lib/hero-gates";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <MotionProvider>
+          <RouteBeam />
           <Header />
           <main id="content" tabIndex={-1} className="outline-none">
             {children}

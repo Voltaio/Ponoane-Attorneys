@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
  */
 export default function Template({ children }: { children: ReactNode }) {
   return (
-    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
+    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </m.div>
   );

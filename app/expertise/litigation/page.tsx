@@ -2,6 +2,8 @@ import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
 import { Reveal } from "@/components/motion/Reveal";
+import { RevealText } from "@/components/motion/RevealText";
+import { Figure } from "@/components/ui/Figure";
 import { serviceFor, serviceMetadata } from "@/lib/service-page";
 
 const service = serviceFor("litigation", "bands");
@@ -13,9 +15,13 @@ export default function LitigationPage() {
     <>
       <ServiceJsonLd service={service} />
       <PageHero ground="navy" label={`${service.number} Expertise · ${service.name}`}>
-        <h1 className="display display-xl mt-8">{service.name}</h1>
+        <RevealText as="h1" className="display display-xl mt-8" text={service.name} />
         <p className="standfirst mt-10 max-w-[40ch]">{service.definition}</p>
       </PageHero>
+
+      <div data-ground="navy" className="pb-[clamp(4rem,8vw,7rem)]">
+        <Figure slot="litigation-architecture" tone="navy" />
+      </div>
 
       <section data-ground="navy" aria-labelledby="stages">
         <h2 id="stages" className="wrap label pb-6">

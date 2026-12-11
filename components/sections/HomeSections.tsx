@@ -8,6 +8,8 @@ import { Beam } from "@/components/ui/Beam";
 import { ArrowLink } from "@/components/ui/Button";
 import { DraftNote, Fill, Placeholder } from "@/components/ui/Placeholder";
 import { Reveal, Stagger, StaggerItem, Wipe } from "@/components/motion/Reveal";
+import { RevealText } from "@/components/motion/RevealText";
+import { Figure } from "@/components/ui/Figure";
 
 /** 01 Expertise, on ivory. Four full-width rows; the site's interactive moment. */
 export function ExpertiseIndex() {
@@ -17,9 +19,7 @@ export function ExpertiseIndex() {
       <div className="wrap">
         <Reveal className="max-w-[60rem]">
           <p className="label">{expertise.label}</p>
-          <h2 id="home-expertise" className="display display-lg mt-6 max-w-[18ch]">
-            {expertise.headline}
-          </h2>
+          <RevealText id="home-expertise" className="display display-lg mt-6 max-w-[18ch]" text={expertise.headline} />
         </Reveal>
         <ServiceRows className="mt-16 md:mt-24" />
       </div>
@@ -58,11 +58,8 @@ export function FirmSection() {
           <Beam className="mt-6 max-w-[14rem]" pivot="start" />
         </div>
         <div>
-          <Reveal>
-            <h2 id="home-firm" className="display display-xl max-w-[11ch] italic">
-              {firm.statement}
-            </h2>
-          </Reveal>
+          <RevealText id="home-firm" className="display display-xl max-w-[11ch] italic" text={firm.statement} />
+          <Figure slot="home-firm" tone="ivory" sizes="(min-width: 64rem) 66vw, 100vw" className="mt-14" />
           <Reveal className="mt-14 grid max-w-[44rem] gap-6" delay={0.1}>
             {firm.paragraphs.map((p) => (
               <p key={p.needed}>
@@ -139,9 +136,7 @@ export function InsightsSection() {
         <Reveal className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <p className="label">{copy.label}</p>
-            <h2 id="home-insights" className="display display-lg mt-6 max-w-[16ch]">
-              {copy.headline}
-            </h2>
+            <RevealText id="home-insights" className="display display-lg mt-6 max-w-[16ch]" text={copy.headline} />
           </div>
           <ArrowLink href={copy.link.href}>{copy.link.label}</ArrowLink>
         </Reveal>

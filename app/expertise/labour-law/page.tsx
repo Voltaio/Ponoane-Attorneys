@@ -2,6 +2,8 @@ import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { Questions, ServiceJsonLd } from "@/components/sections/ServiceParts";
 import { Beam } from "@/components/ui/Beam";
+import { Figure } from "@/components/ui/Figure";
+import { RevealText } from "@/components/motion/RevealText";
 import { Fill } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Side } from "@/content/services";
@@ -35,10 +37,16 @@ export default function LabourLawPage() {
       <ServiceJsonLd service={service} />
       <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`}>
         <div className="mt-8 text-center">
-          <h1 className="display display-xl">{service.name}</h1>
+          <RevealText as="h1" className="display display-xl" text={service.name} />
           <p className="standfirst mx-auto mt-8 max-w-[44ch]">{service.definition}</p>
         </div>
       </PageHero>
+
+      <div data-ground="ivory" className="pb-[clamp(4rem,8vw,7rem)]">
+        <div className="wrap">
+          <Figure slot="labour-meeting" sizes="(min-width: 64rem) 60rem, 100vw" className="mx-auto max-w-[60rem]" />
+        </div>
+      </div>
 
       <div className="grid md:grid-cols-2">
         <SidePanel side={service.employers} ground="navy" />

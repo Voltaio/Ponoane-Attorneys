@@ -5,7 +5,8 @@ import { join, relative } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const dirs = ["content", "app", "components"];
-const patterns = [/pending\(\s*(["'`])([\s\S]*?)\1\s*,?\s*\)/g, /<Placeholder[^>]*>([\s\S]*?)<\/Placeholder>/g];
+// Image slots in content/imagery.ts are counted through their pending() briefs.
+const patterns = [/slot\(\s*"[^"]+",\s*"(firm|editorial)",\s*"[^"]+",\s*"[^"]+",\s*(["'`])([\s\S]*?)\2\s*,?\s*\)/g, /pending\(\s*(["'`])([\s\S]*?)\1\s*,?\s*\)/g, /<Placeholder[^>]*>([\s\S]*?)<\/Placeholder>/g];
 const found = [];
 
 const walk = (dir) => {
@@ -16,7 +17,7 @@ const walk = (dir) => {
       const text = readFileSync(path, "utf8");
       for (const pattern of patterns) {
         for (const match of text.matchAll(pattern)) {
-          const needed = (match[2] ?? match[1]).replace(/\s+/g, " ").trim();
+          const needed = (match[3] ? `${match[1]} photograph: ${match[3]}` : (match[2] ?? match[1])).replace(/\s+/g, " ").trim();
           if (needed.startsWith("{")) continue;
           const line = text.slice(0, match.index).split("\n").length;
           found.push({ file: relative(root, path), line, needed });

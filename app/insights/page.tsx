@@ -5,6 +5,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { DraftNote, Fill } from "@/components/ui/Placeholder";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { RevealText } from "@/components/motion/RevealText";
 import { insights } from "@/content/insights";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -22,7 +23,7 @@ export default function InsightsPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Insights", path: "/insights" }])} />
       <PageHero ground="ivory" label="Insights">
-        <h1 className="display display-xl mt-8 max-w-[12ch]">Plain answers to common questions.</h1>
+        <RevealText as="h1" className="display display-xl mt-8 max-w-[12ch]" text="Plain answers to common questions." />
       </PageHero>
       <section data-ground="ivory" className="pb-[clamp(5rem,11vw,10rem)]" aria-label="Articles">
         <div className="wrap">

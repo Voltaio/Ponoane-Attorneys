@@ -1,7 +1,9 @@
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
+import { Figure } from "@/components/ui/Figure";
 import { Fill } from "@/components/ui/Placeholder";
+import { RevealText } from "@/components/motion/RevealText";
 import { Reveal } from "@/components/motion/Reveal";
 import { serviceFor, serviceMetadata } from "@/lib/service-page";
 
@@ -15,12 +17,12 @@ export default function ConveyancingPage() {
       <ServiceJsonLd service={service} />
       <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`}>
         <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
-          <h1 className="display display-xl">{service.name}</h1>
+          <RevealText as="h1" className="display display-xl" text={service.name} />
           <p className="standfirst max-w-[36ch]">{service.definition}</p>
         </div>
       </PageHero>
 
-      <section data-ground="ivory" className="pb-[clamp(5rem,11vw,10rem)]" aria-labelledby="transfer-steps">
+      <section data-ground="ivory" className="pb-[clamp(4rem,8vw,7rem)]" aria-labelledby="transfer-steps">
         <div className="wrap">
           <div className="grid gap-10 border-t border-navy/25 pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-20">
             <div className="md:sticky md:top-28 md:self-start">
@@ -50,6 +52,12 @@ export default function ConveyancingPage() {
           </div>
         </div>
       </section>
+
+      <div data-ground="ivory" className="pb-[clamp(5rem,11vw,10rem)]">
+        <div className="wrap">
+          <Figure slot="conveyancing-documents" sizes="(min-width: 64rem) 62vw, 100vw" className="md:ml-auto md:w-[62%]" />
+        </div>
+      </div>
 
       <WhoFor service={service} ground="stone" />
       <Questions service={service} ground="ivory" />

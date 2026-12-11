@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MapSlot } from "@/components/sections/HomeSections";
+import { Figure } from "@/components/ui/Figure";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Fill } from "@/components/ui/Placeholder";
@@ -59,7 +60,8 @@ export default function ContactPage() {
                 <Fill value={contact.officeHours} />
               </p>
             </address>
-            <div className="mt-12">
+            <Figure slot="contact-office" tone="ivory" sizes="(min-width: 64rem) 40vw, 100vw" className="mt-12" />
+            <div className="mt-6">
               <MapSlot />
             </div>
           </div>
