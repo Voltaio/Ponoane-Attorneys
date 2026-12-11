@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="27" height="27" viewBox="0 0 27 27">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 5 3.75 L 22 3.75 L 22 23.25 L 5 23.25 Z M 5 3.75 "/>
+</clipPath>
+</defs>
+<rect x="-2.7" y="-2.7" width="32.4" height="32.4" fill="rgb(95.289612%, 94.119263%, 91.369629%)" fill-opacity="1"/>
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(70.588684%, 60.389709%, 43.919373%)" stroke-opacity="0.45" stroke-miterlimit="4" d="M 703.500029 8428.50001 L 740.500031 8428.50001 L 740.500031 8465.500012 L 703.500029 8465.500012 Z M 703.500029 8428.50001 " transform="matrix(0.75, 0, 0, 0.75, -528, -6321.749744)"/>
+<g clip-path="url(#clip-0)">
+<path fill="none" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(9.01947%, 16.079712%, 26.269531%)" stroke-opacity="1" stroke-miterlimit="4" d="M 48.004948 13.990434 L 71.995334 13.990434 L 96.009759 46.009668 L 96.009759 73.990439 L 71.995334 106.009672 L 48.004948 106.009672 L 23.990523 73.990439 L 23.990523 46.009668 Z M 48.004948 13.990434 " transform="matrix(0.1625, 0, 0, 0.1625, 3.749978, 3.749992)"/>
+</g>
+<path fill="none" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(9.01947%, 16.079712%, 26.269531%)" stroke-opacity="1" stroke-miterlimit="4" d="M 15.000137 60.000053 L 28.990523 60.000053 " transform="matrix(0.1625, 0, 0, 0.1625, 3.749978, 3.749992)"/>
+<path fill="none" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(9.01947%, 16.079712%, 26.269531%)" stroke-opacity="1" stroke-miterlimit="4" d="M 91.009759 60.000053 L 105.000144 60.000053 " transform="matrix(0.1625, 0, 0, 0.1625, 3.749978, 3.749992)"/>
+<path fill-rule="evenodd" fill="rgb(9.01947%, 16.079712%, 26.269531%)" fill-opacity="1" d="M 11.386719 9.601562 L 13.824219 9.601562 C 15.484375 9.601562 16.457031 10.542969 16.457031 11.875 C 16.457031 13.207031 15.484375 14.148438 13.824219 14.148438 L 12.523438 14.148438 L 12.523438 17.398438 L 11.386719 17.398438 Z M 12.523438 10.511719 L 12.523438 13.238281 L 13.742188 13.238281 C 14.734375 13.238281 15.320312 12.671875 15.320312 11.875 C 15.320312 11.078125 14.734375 10.511719 13.742188 10.511719 Z M 12.523438 10.511719 "/>
+</svg>

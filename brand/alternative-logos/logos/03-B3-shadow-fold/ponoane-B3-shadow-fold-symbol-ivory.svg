@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="27" height="27" viewBox="0 0 27 27">
+<defs>
+<filter id="filter-remove-color" x="0%" y="0%" width="100%" height="100%">
+<feColorMatrix color-interpolation-filters="sRGB" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0" />
+</filter>
+<mask id="mask-0">
+<g filter="url(#filter-remove-color)">
+<rect x="-2.7" y="-2.7" width="32.4" height="32.4" fill="rgb(0%, 0%, 0%)" fill-opacity="0.88"/>
+</g>
+</mask>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.398438 1 L 3.761719 1 L 3.761719 3.660156 L 0.398438 3.660156 Z M 0.398438 1 "/>
+</clipPath>
+<clipPath id="clip-1">
+<rect x="0" y="0" width="4" height="4"/>
+</clipPath>
+<g id="source-628" clip-path="url(#clip-1)">
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="rgb(9.01947%, 16.079712%, 26.269531%)" fill-opacity="1" d="M 0.625 1 L 3.710938 1 L 3.710938 3.601562 Z M 0.625 1 "/>
+</g>
+</g>
+</defs>
+<rect x="-2.7" y="-2.7" width="32.4" height="32.4" fill="rgb(95.289612%, 94.119263%, 91.369629%)" fill-opacity="1"/>
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(70.588684%, 60.389709%, 43.919373%)" stroke-opacity="0.45" stroke-miterlimit="4" d="M 343.500014 7343.500012 L 380.500016 7343.500012 L 380.500016 7380.500013 L 343.500014 7380.500013 Z M 343.500014 7343.500012 " transform="matrix(0.75, 0, 0, 0.75, -258, -5507.999779)"/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 16.079712%, 26.269531%)" fill-opacity="1" d="M 8.625 7 L 11.710938 7 L 11.710938 20.324219 L 8.625 18.210938 Z M 8.625 7 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 16.079712%, 26.269531%)" fill-opacity="1" d="M 11.710938 7 L 14.3125 7 C 17.074219 7 19.023438 8.789062 19.023438 11.304688 C 19.023438 13.824219 17.074219 15.613281 14.3125 15.613281 L 11.710938 15.613281 L 11.710938 13.011719 L 14.148438 13.011719 C 15.417969 13.011719 16.34375 12.265625 16.34375 11.304688 C 16.34375 10.347656 15.417969 9.601562 14.148438 9.601562 L 11.710938 9.601562 Z M 11.710938 7 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 16.079712%, 26.269531%)" fill-opacity="1" d="M 11.710938 13.011719 L 14.3125 15.613281 L 11.710938 17.5625 Z M 11.710938 13.011719 "/>
+<g mask="url(#mask-0)">
+<use xlink:href="#source-628" transform="matrix(1, 0, 0, 1, 8, 6)"/>
+</g>
+</svg>
