@@ -16,7 +16,7 @@ export default function ConveyancingPage() {
   return (
     <>
       <ServiceJsonLd service={service} />
-      <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`}>
+      <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`} ghost={service.number}>
         <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
           <RevealText as="h1" className="display display-xl" text={service.name} />
           <p className="standfirst max-w-[36ch]">{service.definition}</p>

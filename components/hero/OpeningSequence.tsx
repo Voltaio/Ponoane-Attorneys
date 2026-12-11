@@ -7,7 +7,13 @@ import { REDUCED_MOTION } from "@/lib/hero-gates";
 import { scalesMotion, statue } from "@/content/hero";
 import { site } from "@/content/site";
 
-const LOCKUP = "/brand/ponoane-lockup-approved.png";
+/**
+ * The approved lockup with its navy background made transparent, cropped to
+ * the artwork and otherwise untouched: every pixel of the lettering is the
+ * approved file's own, at its full resolution. It is served as it is, with no
+ * recompression, so the name stays crisp at the size it is shown.
+ */
+const LOCKUP = "/brand/ponoane-lockup-ivory.png";
 
 /**
  * The homepage opening sequence: navy, the approved lockup, the statue, the
@@ -60,9 +66,10 @@ export function OpeningSequence({ children }: { children: ReactNode }) {
                 className={`part-${part}`}
                 src={LOCKUP}
                 alt=""
-                width={2400}
-                height={1620}
-                sizes="(max-width: 720px) 78vw, 560px"
+                width={1380}
+                height={898}
+                sizes="(max-width: 720px) 78vw, 680px"
+                unoptimized
                 loading="eager"
                 fetchPriority={part === "monogram" ? "high" : undefined}
               />

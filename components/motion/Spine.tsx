@@ -1,7 +1,7 @@
 "use client";
 
 import * as m from "motion/react-m";
-import { useReducedMotion, useScroll } from "motion/react";
+import { useScroll } from "motion/react";
 import { useRef, type ReactNode } from "react";
 
 /**
@@ -12,12 +12,12 @@ import { useRef, type ReactNode } from "react";
  */
 export function Spine({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 72%", "end 58%"] });
   return (
     <div ref={ref} className={`relative ${className}`}>
       <span className="spine-track" aria-hidden="true" />
-      {reduced ? null : <m.span className="spine-fill" aria-hidden="true" style={{ scaleY: scrollYProgress }} />}
+      {/* Always present, so the page a visitor is sent matches the one their browser builds; the stylesheet removes it under reduced motion. */}
+      <m.span className="spine-fill" aria-hidden="true" style={{ scaleY: scrollYProgress }} />
       {children}
     </div>
   );

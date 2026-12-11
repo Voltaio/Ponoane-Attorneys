@@ -6,7 +6,7 @@ import * as m from "motion/react-m";
 import { useEffect, useRef } from "react";
 import { primaryCta, primaryNav } from "@/content/navigation";
 import { site } from "@/content/site";
-import { Monogram } from "./Monogram";
+import { Brand } from "@/components/ui/Brand";
 
 const settle = [0.22, 1, 0.36, 1] as const;
 
@@ -73,7 +73,7 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
         >
           <div className="wrap flex h-[var(--header-h)] shrink-0 items-center justify-between">
             <Link href="/" onClick={onClose} className="-ml-2 inline-flex h-11 items-center px-2" aria-label={`${site.shortName}, home`}>
-              <Monogram className="h-[2.125rem] w-auto" />
+              <Brand />
             </Link>
             <button type="button" data-autofocus className="label -mr-2 inline-flex h-11 items-center px-2" onClick={onClose}>
               Close

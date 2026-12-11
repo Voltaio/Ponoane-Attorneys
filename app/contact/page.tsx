@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { MapSlot } from "@/components/sections/HomeSections";
+import { LocationPlate } from "@/components/sections/LocationPlate";
+import { AddressLines, EmailLink, TelephoneLink } from "@/components/ui/ContactLines";
 import { Figure } from "@/components/ui/Figure";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { services } from "@/content/services";
 import { Fill } from "@/components/ui/Placeholder";
 import { site } from "@/content/site";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, legalServiceJsonLd, pageMetadata } from "@/lib/seo";
 import { TopZone } from "@/components/ui/TopZone";
 
 export const metadata: Metadata = pageMetadata({
@@ -22,6 +24,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
+      <JsonLd data={legalServiceJsonLd(services.map((s) => s.name))} />
       <div className="relative grid md:min-h-svh md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <TopZone tone="light" />
         <section data-ground="ivory" aria-labelledby="contact-heading">
@@ -45,27 +48,23 @@ export default function ContactPage() {
             <address className="mt-8 grid gap-6 not-italic">
               <p>
                 <span className="label mb-1 block">Address</span>
-                <Fill value={contact.streetAddress} />
-                <br />
-                {site.city}, {site.province}
+                <AddressLines />
               </p>
               <p>
                 <span className="label mb-1 block">Telephone</span>
-                <Fill value={contact.telephone} />
+                <TelephoneLink />
               </p>
               <p>
                 <span className="label mb-1 block">Email</span>
-                <Fill value={contact.email} />
+                <EmailLink />
               </p>
               <p>
                 <span className="label mb-1 block">Hours</span>
                 <Fill value={contact.officeHours} />
               </p>
             </address>
-            <Figure slot="contact-office" tone="ivory" sizes="(min-width: 64rem) 40vw, 100vw" className="mt-12" />
-            <div className="mt-6">
-              <MapSlot />
-            </div>
+            <LocationPlate className="mt-12" />
+            <Figure slot="contact-office" tone="ivory" sizes="(min-width: 64rem) 40vw, 100vw" className="mt-6" />
           </div>
         </aside>
       </div>

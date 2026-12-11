@@ -14,7 +14,7 @@ export default function LitigationPage() {
   return (
     <>
       <ServiceJsonLd service={service} />
-      <PageHero ground="navy" label={`${service.number} Expertise · ${service.name}`}>
+      <PageHero ground="navy" label={`${service.number} Expertise · ${service.name}`} ghost={service.number}>
         <RevealText as="h1" className="display display-xl mt-8" text={service.name} />
         <p className="standfirst mt-10 max-w-[40ch]">{service.definition}</p>
       </PageHero>

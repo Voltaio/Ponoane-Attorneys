@@ -12,7 +12,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Fill } from "@/components/ui/Placeholder";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { legalServiceJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { services } from "@/content/services";
 
 export const metadata: Metadata = pageMetadata({
   title: `${site.name}, ${site.city}`,
@@ -25,6 +27,7 @@ export default function HomePage() {
   const { intro } = home;
   return (
     <>
+      <JsonLd data={legalServiceJsonLd(services.map((s) => s.name))} />
       <OpeningSequence>
         <div className="hero-intro-grid">
           <div>

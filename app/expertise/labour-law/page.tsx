@@ -35,7 +35,7 @@ export default function LabourLawPage() {
   return (
     <>
       <ServiceJsonLd service={service} />
-      <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`}>
+      <PageHero ground="ivory" label={`${service.number} Expertise · ${service.name}`} ghost={service.number}>
         <div className="mt-8 text-center">
           <RevealText as="h1" className="display display-xl" text={service.name} />
           <p className="standfirst mx-auto mt-8 max-w-[44ch]">{service.definition}</p>

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { primaryCta, primaryNav } from "@/content/navigation";
 import { site } from "@/content/site";
-import { Monogram } from "./Monogram";
+import { Brand } from "@/components/ui/Brand";
 import { MobileMenu } from "./MobileMenu";
 
 const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -82,7 +82,7 @@ export function Header() {
             className="mark -ml-2 inline-flex h-11 items-center px-2"
             aria-label={`${site.shortName}, home`}
           >
-            <Monogram className="h-[2.125rem] w-auto" />
+            <Brand />
           </Link>
 
           <nav aria-label="Primary" className="hidden md:block">

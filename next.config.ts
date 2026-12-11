@@ -7,6 +7,8 @@ const site: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
   poweredByHeader: false,
   agentRules: false,
+  // The site is served from the root of its domain. The page curtain reads this.
+  env: { NEXT_PUBLIC_BASE_PATH: "" },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
@@ -44,6 +46,7 @@ const previewBundle: NextConfig = {
   distDir: ".next-preview",
   trailingSlash: true,
   basePath: "/__preview_root__",
+  env: { NEXT_PUBLIC_BASE_PATH: "/__preview_root__" },
   images: { unoptimized: true },
   turbopack: { resolveAlias: { "@/app/contact/actions": "./lib/enquiry/preview-action.ts" } },
 };

@@ -1,5 +1,6 @@
 import { home } from "@/content/home";
 import { Beam } from "@/components/ui/Beam";
+import { Monogram } from "@/components/ui/Monogram";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
@@ -8,7 +9,8 @@ import { RevealText } from "@/components/motion/RevealText";
 export function ClosingCall({ headline = home.closing.headline }: { headline?: string }) {
   const { closing } = home;
   return (
-    <section data-ground="navy" aria-labelledby="closing-heading" className="border-t border-ivory/15">
+    <section data-ground="navy" aria-labelledby="closing-heading" className="scene-clip overflow-hidden border-t border-ivory/15">
+      <Monogram className="ghost-mark left-1/2 top-[-10%] -ml-[min(21%,15rem)] max-sm:left-[5%] max-sm:top-[9%] max-sm:ml-0 max-sm:h-[78%]" />
       <div className="wrap py-[clamp(7rem,16vw,13rem)] text-center">
         <RevealText id="closing-heading" className="display display-xl mx-auto max-w-[12ch]" text={headline} />
         <Reveal delay={0.25}>

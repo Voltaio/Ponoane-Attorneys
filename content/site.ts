@@ -23,14 +23,32 @@ export const site = {
    */
   copyStatus: "draft" as "draft" | "approved",
 
+  /**
+   * Contact details. The address, telephone number and email address were
+   * confirmed by Thabo Mabotsa on 11 December 2026. Office hours and the map
+   * position are still pending.
+   */
   contact: {
-    streetAddress: pending("street address") as Fact,
-    postalCode: pending("postal code") as Fact,
-    telephone: pending("telephone number") as Fact,
-    email: pending("email address") as Fact,
+    /** The address as it is set on the page, one line each. */
+    addressLines: ["Room 110, 1st Floor, Library House", "44 West Burger Street", "Bloemfontein, 9301"],
+    streetAddress: "Room 110, 1st Floor, Library House, 44 West Burger Street",
+    building: "Library House",
+    street: "44 West Burger Street",
+    suite: "Room 110, 1st Floor",
+    postalCode: "9301",
+    telephone: "051 430 7700",
+    /** The same number in international form, for links and structured data. */
+    telephoneE164: "+27514307700",
+    email: "ponoaneattorneys@gmail.com",
     officeHours: pending("office hours") as Fact,
-    /** Latitude and longitude, used for the map once the address is confirmed. */
-    geo: pending("map location, once the address is confirmed") as Fact<{ lat: number; lng: number }>,
+    /**
+     * Opens the address in Google Maps in a new tab. Nothing from Google is
+     * loaded until a visitor follows the link.
+     */
+    mapHref:
+      "https://www.google.com/maps/search/?api=1&query=Library+House%2C+44+West+Burger+Street%2C+Bloemfontein%2C+9301",
+    /** Latitude and longitude, for an embedded map if one is ever wanted. */
+    geo: pending("map position, if an embedded map is wanted") as Fact<{ lat: number; lng: number }>,
   },
 
   legal: {

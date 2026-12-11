@@ -14,7 +14,7 @@ export default function NotarialPage() {
   return (
     <>
       <ServiceJsonLd service={service} />
-      <PageHero ground="stone" label={`${service.number} Expertise · ${service.name}`}>
+      <PageHero ground="stone" label={`${service.number} Expertise · ${service.name}`} ghost={service.number}>
         <RevealText as="h1" className="display display-xl mt-8 max-w-[10ch]" text={service.name} />
         <p className="standfirst mt-10 max-w-[44ch] md:ml-auto">{service.definition}</p>
       </PageHero>

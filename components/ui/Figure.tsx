@@ -8,9 +8,10 @@ import { imagery, type ImageSlot, type ImageSlotId } from "@/content/imagery";
 import { isPending } from "@/content/types";
 
 /**
- * A photograph in the site's one manner: revealed by a slow upward wipe as it
- * enters, then drifting a few percent against the scroll for depth. Under
- * reduced motion it is simply shown, still.
+ * A photograph in the site's one manner: its frame opens upward as it enters,
+ * a navy shutter lifts away to uncover the picture, and it then drifts a few
+ * percent against the scroll for depth. Under reduced motion it is simply
+ * shown, still.
  *
  * A slot with no approved photograph draws a labelled panel at the same ratio.
  */
@@ -42,6 +43,15 @@ export function Figure({
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
     >
+      {/* Always present, so the page a visitor is sent matches the one their browser builds; the stylesheet removes it under reduced motion. */}
+      <m.span
+        aria-hidden="true"
+        className="figure-shutter"
+        initial={{ scaleY: 1 }}
+        whileInView={{ scaleY: 0 }}
+        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+        transition={{ duration: 1.05, ease: [0.65, 0, 0.35, 1], delay: 0.38 }}
+      />
       <m.div className="figure-inner" style={reduced ? undefined : { y, scale: 1.09 }}>
         {isPending(data.photo) ? (
           <div className="figure-slot" data-tone={tone}>

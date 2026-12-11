@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ClosingCall } from "@/components/sections/ClosingCall";
-import { ServiceRows } from "@/components/sections/HomeSections";
+import { ExpertiseStage } from "@/components/sections/ExpertiseStage";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { DraftNote, Fill } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
@@ -33,7 +33,7 @@ export default function ExpertisePage() {
               expect from us.
             </p>
           </Reveal>
-          <ServiceRows className="mt-16 md:mt-24" />
+          <ExpertiseStage className="mt-16 md:mt-24" />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <p className="max-w-[52ch]">
               <Fill value={additionalServices} block />

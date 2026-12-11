@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
-import { Beam } from "@/components/ui/Beam";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { DraftNote, Fill } from "@/components/ui/Placeholder";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
+import { Scrub } from "@/components/motion/Scrub";
 import { RevealText } from "@/components/motion/RevealText";
 import { Figure } from "@/components/ui/Figure";
 import { about } from "@/content/about";
@@ -13,7 +13,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ ...about.meta, path: "/about" });
 
-/** About the Firm, on ivory. One long statement set large, then the story in a narrow column with margin labels. */
+/** About the Firm, on ivory. One long statement set large, then the story in a narrow column with margin labels, then the working principles on champagne. */
 export default function AboutPage() {
   return (
     <>
@@ -63,22 +63,29 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section data-ground="stone" className="section" aria-labelledby="principles">
+      {/* The page's one champagne moment: the three working principles, read by scrolling. */}
+      <section data-ground="champagne" className="section" aria-labelledby="principles">
         <div className="wrap">
           <h2 id="principles" className="label">
             {about.principles.label}
           </h2>
-          <Beam className="mt-6" />
-          <Stagger as="ol" className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+          <ol className="mt-10">
             {about.principles.items.map((item, i) => (
-              <StaggerItem as="li" key={item.title}>
-                <p className="label">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="display display-md mt-4 italic">{item.title}</h3>
-                <p className="mt-4 max-w-[36ch]">{item.body}</p>
-              </StaggerItem>
+              <li
+                key={item.title}
+                className="grid gap-x-12 gap-y-5 border-t border-navy/25 py-10 md:grid-cols-[4rem_minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:py-14"
+              >
+                <p className="label md:pb-4">{String(i + 1).padStart(2, "0")}</p>
+                <Scrub
+                  as="h3"
+                  className="display text-[clamp(2.75rem,7.4vw,7.5rem)] leading-[0.95] tracking-[-0.025em]"
+                  text={item.title}
+                />
+                <p className="max-w-[34ch] md:pb-3">{item.body}</p>
+              </li>
             ))}
-          </Stagger>
-          <div className="mt-12">
+          </ol>
+          <div className="mt-10 border-t border-navy/25 pt-8">
             <DraftNote />
           </div>
         </div>

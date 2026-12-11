@@ -2,7 +2,6 @@ import Link from "next/link";
 import { home } from "@/content/home";
 import { insights } from "@/content/insights";
 import { people } from "@/content/people";
-import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { Beam } from "@/components/ui/Beam";
 import { ArrowLink } from "@/components/ui/Button";
@@ -10,67 +9,79 @@ import { DraftNote, Fill, Placeholder } from "@/components/ui/Placeholder";
 import { Reveal, Stagger, StaggerItem, Wipe } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
 import { Figure } from "@/components/ui/Figure";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { imagery } from "@/content/imagery";
+import { isPending } from "@/content/types";
+import { Scrub } from "@/components/motion/Scrub";
+import { ExpertiseStage } from "@/components/sections/ExpertiseStage";
+import { LocationPlate } from "@/components/sections/LocationPlate";
+import { AddressLines, EmailLink, TelephoneLink } from "@/components/ui/ContactLines";
 
-/** 01 Expertise, on ivory. Four full-width rows; the site's interactive moment. */
+/** 01 Expertise, on ivory. The four names beside a stage that answers the pointer and the keyboard. */
 export function ExpertiseIndex() {
   const { expertise } = home;
   return (
     <section data-ground="ivory" className="section" aria-labelledby="home-expertise">
+      <span className="ghost right-[-0.04em] top-[0.08em]" aria-hidden="true">
+        01
+      </span>
       <div className="wrap">
         <Reveal className="max-w-[60rem]">
           <p className="label">{expertise.label}</p>
           <RevealText id="home-expertise" className="display display-lg mt-6 max-w-[18ch]" text={expertise.headline} />
         </Reveal>
-        <ServiceRows className="mt-16 md:mt-24" />
+        <ExpertiseStage className="mt-16 md:mt-24" />
       </div>
     </section>
   );
 }
 
-export function ServiceRows({ className = "" }: { className?: string }) {
-  return (
-    <ul className={`xp-list ${className}`}>
-      {services.map((s) => (
-        <li key={s.slug}>
-          <Link href={`/expertise/${s.slug}`} className="xp-row">
-            <span className="xp-beam" aria-hidden="true" />
-            <span className="label">{s.number}</span>
-            <span className="xp-name display text-[clamp(2rem,4.6vw,4rem)] leading-none">{s.name}</span>
-            <span className="max-w-[38ch]">{s.oneLine}</span>
-            <span className="xp-arrow justify-self-end text-xl" aria-hidden="true">
-              &rarr;
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** 02 The firm, on stone. A fixed narrow label column beside a scrolling statement. */
+/**
+ * 02 The firm, on stone. A scene, not a block: the photograph is held in place
+ * and slowly pushed in on while the statement and the firm's words move past it.
+ */
 export function FirmSection() {
   const { firm } = home;
+  const photo = imagery["home-firm"].photo;
   return (
-    <section data-ground="stone" className="section" aria-labelledby="home-firm">
-      <div className="wrap grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-20">
-        <div className="md:sticky md:top-28 md:self-start">
-          <p className="label">{firm.label}</p>
-          <Beam className="mt-6 max-w-[14rem]" pivot="start" />
-        </div>
-        <div>
-          <RevealText id="home-firm" className="display display-xl max-w-[11ch] italic" text={firm.statement} />
-          <Figure slot="home-firm" tone="ivory" sizes="(min-width: 64rem) 66vw, 100vw" className="mt-14" />
-          <Reveal className="mt-14 grid max-w-[44rem] gap-6" delay={0.1}>
-            {firm.paragraphs.map((p) => (
-              <p key={p.needed}>
-                <Fill value={p} block />
-              </p>
-            ))}
-            <div className="mt-4">
-              <ArrowLink href={firm.link.href}>{firm.link.label}</ArrowLink>
-            </div>
-          </Reveal>
-        </div>
+    <section data-ground="stone" aria-labelledby="home-firm" className="pin-scene">
+      <div className="pin-visual" style={{ "--push-x": "46%", "--push-y": "58%" } as CSSProperties}>
+        {isPending(photo) ? (
+          <Figure slot="home-firm" tone="ivory" className="!absolute inset-0 !h-full !aspect-auto" />
+        ) : (
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            sizes="(min-width: 64rem) 48vw, 100vw"
+            style={{ objectPosition: "46% 50%" }}
+          />
+        )}
+      </div>
+      <div className="pin-copy relative">
+        <span className="ghost right-[-0.05em] top-[14vh]" aria-hidden="true">
+          02
+        </span>
+        <p className="label">{firm.label}</p>
+        <Beam className="mt-6 max-w-[14rem]" pivot="start" />
+        <Scrub
+          as="h2"
+          id="home-firm"
+          className="display display-xl mt-[clamp(3.5rem,16vh,11rem)] max-w-[9ch] italic"
+          text={firm.statement}
+        />
+        <Reveal className="mt-[clamp(3.5rem,18vh,12rem)] grid max-w-[40rem] gap-6" delay={0.1}>
+          {firm.paragraphs.map((p) => (
+            <p key={p.needed}>
+              <Fill value={p} block />
+            </p>
+          ))}
+          <div className="mt-4">
+            <ArrowLink href={firm.link.href}>{firm.link.label}</ArrowLink>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -81,8 +92,11 @@ export function PeopleSection() {
   const lead = people[0];
   if (!lead) return null;
   return (
-    <section data-ground="navy" aria-labelledby="home-people" className="overflow-hidden">
-      <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:items-end">
+    <section data-ground="navy" aria-labelledby="home-people" className="scene-clip overflow-hidden">
+      <span className="ghost right-[-0.05em] top-[0.1em]" aria-hidden="true">
+        03
+      </span>
+      <div className="scene-depth grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:items-end">
         <Wipe className="md:max-h-[58rem]">
           <PortraitSlot name={lead.name} />
         </Wipe>
@@ -132,6 +146,9 @@ export function InsightsSection() {
   const { insights: copy } = home;
   return (
     <section data-ground="ivory" className="section" aria-labelledby="home-insights">
+      <span className="ghost right-[-0.04em] top-[0.08em]" aria-hidden="true">
+        04
+      </span>
       <div className="wrap">
         <Reveal className="flex flex-wrap items-end justify-between gap-8">
           <div>
@@ -142,7 +159,7 @@ export function InsightsSection() {
         </Reveal>
         <Stagger as="ul" className="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
           {insights.slice(0, 3).map((article) => (
-            <StaggerItem as="li" key={article.slug} className="border-t border-navy/25 pt-6">
+            <StaggerItem as="li" key={article.slug} className="insight-col border-t border-navy/25 pt-6">
               <p className="label">
                 {article.topic} · <Fill value={article.date} />
               </p>
@@ -165,30 +182,28 @@ export function InsightsSection() {
   );
 }
 
-/** 05 Bloemfontein, on stone. Details in a narrow column, a wide map panel beside it. */
+/** 05 Bloemfontein, on stone. The details in a narrow column beside the address set large on a navy plate. */
 export function LocationSection() {
   const { location } = home;
   const { contact } = site;
   return (
     <section data-ground="stone" className="section" aria-labelledby="home-location">
-      <div className="wrap grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16">
+      <div className="wrap grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] md:gap-16">
         <Reveal>
           <p className="label">{location.label}</p>
-          <h2 id="home-location" className="display display-md mt-6 max-w-[14ch]">
-            {location.headline}
-          </h2>
+          <RevealText id="home-location" className="display display-md mt-6 max-w-[14ch]" text={location.headline} />
           <address className="mt-10 grid gap-5 not-italic">
             <p>
               <span className="label mb-1 block">Address</span>
-              <Fill value={contact.streetAddress} />
+              <AddressLines />
             </p>
             <p>
               <span className="label mb-1 block">Telephone</span>
-              <Fill value={contact.telephone} />
+              <TelephoneLink />
             </p>
             <p>
               <span className="label mb-1 block">Email</span>
-              <Fill value={contact.email} />
+              <EmailLink />
             </p>
             <p>
               <span className="label mb-1 block">Hours</span>
@@ -196,20 +211,10 @@ export function LocationSection() {
             </p>
           </address>
         </Reveal>
-        <MapSlot />
+        <Wipe>
+          <LocationPlate />
+        </Wipe>
       </div>
     </section>
-  );
-}
-
-/** A still, labelled panel where the map will load on request once the address is confirmed. */
-export function MapSlot() {
-  return (
-    <div className="map-slot">
-      <span className="pin" aria-hidden="true" />
-      <p className="mt-16 max-w-[34ch] text-center">
-        <Placeholder>map, loaded on request once the street address is confirmed</Placeholder>
-      </p>
-    </div>
   );
 }

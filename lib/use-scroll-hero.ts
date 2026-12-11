@@ -228,6 +228,17 @@ export function useScrollHero() {
     const heroIO = new IntersectionObserver(([e]) => {
       heroVisible = !!e?.isIntersecting;
       if (heroVisible) kick();
+      else if (armed) {
+        // The sequence has left the window, perhaps in one jump (the End key,
+        // a restored scroll position, a link down the page). Settle it at
+        // once where it now stands, so that nothing the header reads from it
+        // is left part-way.
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        target = measure();
+        shown = target;
+        render(shown);
+      }
       syncSwing();
     });
     heroIO.observe(el);

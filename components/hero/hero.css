@@ -31,6 +31,9 @@
   --focus-x: 50%;
   --focus-y: 40%;
   position: relative;
+  /* Above the paper grain (40), below the header (50): the photograph and the
+     logo are shown exactly as they are, with no texture laid over them. */
+  z-index: 41;
   background: var(--color-navy);
   color: var(--color-ivory);
 }
@@ -46,12 +49,14 @@
   background: var(--color-navy);
 }
 
-/* The approved lockup, unmodified. Its three parts are three windows onto the
-   same file, so proportions and spacing are the original's by construction. */
+/* The approved lockup, with only its background removed. Its three parts are
+   three windows onto the same file, so proportions and spacing are the
+   original's by construction. At 42.5rem the lettering is shown at the file's
+   own resolution on a high-density screen, which is as sharp as it can be. */
 .lockup {
   position: relative;
-  width: min(62vh, 35rem, 100%);
-  aspect-ratio: 2400 / 1620;
+  width: min(76vw, 84vh, 42.5rem);
+  aspect-ratio: 1380 / 898;
 }
 .lockup img {
   position: absolute;
@@ -60,16 +65,16 @@
   height: 100%;
 }
 .lockup .part-monogram {
-  clip-path: inset(0 0 46% 0);
-  animation: lockup-fade var(--dur-4) var(--ease-settle) both;
+  clip-path: inset(0 0 40.6% 0);
+  animation: lockup-rise var(--dur-4) var(--ease-settle) both;
 }
 .lockup .part-wordmark {
-  clip-path: inset(54% 0 30% 0);
-  animation: lockup-wipe var(--dur-4) var(--ease-rest) 350ms both;
+  clip-path: inset(59.4% 0 11.1% 0);
+  animation: lockup-wipe 1500ms var(--ease-rest) 450ms both;
 }
 .lockup .part-descriptor {
-  clip-path: inset(70% 0 0 0);
-  animation: lockup-fade var(--dur-3) var(--ease-settle) 1000ms both;
+  clip-path: inset(88.9% 0 0 0);
+  animation: lockup-fade var(--dur-4) var(--ease-settle) 1500ms both;
 }
 @keyframes lockup-fade {
   from {
@@ -79,12 +84,22 @@
     opacity: 1;
   }
 }
-@keyframes lockup-wipe {
+@keyframes lockup-rise {
   from {
-    clip-path: inset(54% 73% 30% 0);
+    opacity: 0;
+    transform: translateY(10px);
   }
   to {
-    clip-path: inset(54% 0 30% 0);
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lockup-wipe {
+  from {
+    clip-path: inset(59.4% 90% 11.1% 0);
+  }
+  to {
+    clip-path: inset(59.4% 0 11.1% 0);
   }
 }
 
@@ -193,7 +208,7 @@
     padding: calc(var(--header-h) + 2.5rem) var(--gutter) 2.75rem;
   }
   .lockup {
-    width: min(17.5rem, 78%);
+    width: min(21rem, 84%);
   }
   .hero-frame {
     aspect-ratio: 4 / 5;

@@ -54,3 +54,30 @@ export function breadcrumbJsonLd(trail: readonly { name: string; path: string }[
     })),
   };
 }
+
+/**
+ * The firm as a legal service, for search engines. It carries only details the
+ * firm has confirmed: name, address, telephone, email and practice areas.
+ */
+export function legalServiceJsonLd(areas: readonly string[]) {
+  const { contact } = site;
+  return {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    name: site.name,
+    url: absolute("/"),
+    image: absolute("/brand/og-lockup.png"),
+    telephone: contact.telephoneE164,
+    email: contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: contact.streetAddress,
+      addressLocality: site.city,
+      addressRegion: site.province,
+      postalCode: contact.postalCode,
+      addressCountry: site.countryCode,
+    },
+    areaServed: site.province,
+    knowsAbout: areas,
+  };
+}

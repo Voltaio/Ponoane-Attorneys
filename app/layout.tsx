@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
 import { RouteBeam } from "@/components/motion/RouteBeam";
+import { Curtain } from "@/components/motion/Curtain";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { site } from "@/content/site";
 import { heroBootScript } from "@/lib/hero-gates";
@@ -51,6 +52,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang={site.language}
       className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}
+      // Tells the router that the page scrolls smoothly, so it switches that off while it puts a new page in place.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
@@ -62,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <MotionProvider>
           <RouteBeam />
+          <Curtain />
           <Header />
           <main id="content" tabIndex={-1} className="outline-none">
             {children}
