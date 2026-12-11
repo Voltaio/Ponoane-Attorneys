@@ -721,6 +721,12 @@ body.paused *::after {
     position: relative;
     overflow: hidden;
     width: 100%;
+    aspect-ratio: var(--ratio-sm);
+  }
+  @media (min-width: 45rem) {
+    .figure {
+      aspect-ratio: var(--ratio);
+    }
   }
   .figure-inner {
     position: absolute;
@@ -777,6 +783,61 @@ body.paused *::after {
   .reveal-word-inner {
     display: inline-block;
     will-change: transform;
+  }
+
+  /* The strip at the top of a page over which the header stays transparent. */
+  .top-zone {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: calc(var(--header-h) + 4rem);
+    pointer-events: none;
+  }
+  .top-zone[data-short="true"] {
+    height: calc(var(--header-h) + 1rem);
+  }
+
+  /* A ruled line that draws itself in. See components/motion/Reveal.tsx. */
+  .drawn-rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--hairline);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  .drawn-rule[data-edge="bottom"] {
+    top: auto;
+    bottom: 0;
+  }
+
+  /* The spine of a timeline, filled by the reader's own scrolling. */
+  .spine-track,
+  .spine-fill {
+    position: absolute;
+    left: 0.5625rem;
+    top: 0.5rem;
+    bottom: 0;
+    width: 1px;
+  }
+  .spine-track {
+    background: var(--hairline);
+  }
+  .spine-fill {
+    background: currentColor;
+    transform-origin: 50% 0;
+  }
+
+  /* Reading progress on an article: the beam, drawn by the scroll. */
+  .reading-beam {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 55;
+    height: 2px;
+    background: var(--color-navy);
+    transform-origin: 0 50%;
+    pointer-events: none;
   }
 
   .route-beam {

@@ -5,8 +5,10 @@ import { join, relative } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const dirs = ["content", "app", "components"];
-// Image slots in content/imagery.ts are counted through their pending() briefs.
-const patterns = [/slot\(\s*"[^"]+",\s*"(firm|editorial)",\s*"[^"]+",\s*"[^"]+",\s*(["'`])([\s\S]*?)\2\s*,?\s*\)/g, /pending\(\s*(["'`])([\s\S]*?)\1\s*,?\s*\)/g, /<Placeholder[^>]*>([\s\S]*?)<\/Placeholder>/g];
+// Image slots in content/imagery.ts are counted through their briefs, unless the
+// slot already names a photo in its options.
+const slotPattern = /slot\(\s*"[^"]+",\s*"(firm|editorial)",\s*"[^"]+",\s*"[^"]+",\s*"([^"]*)"\s*(,\s*\{[^}]*\})?\s*,?\s*\)/g;
+const patterns = [/pending\(\s*(["'`])([\s\S]*?)\1\s*,?\s*\)/g, /<Placeholder[^>]*>([\s\S]*?)<\/Placeholder>/g];
 const found = [];
 
 const walk = (dir) => {
@@ -15,12 +17,16 @@ const walk = (dir) => {
     if (statSync(path).isDirectory()) walk(path);
     else if (/\.(ts|tsx|mdx)$/.test(name) && !path.endsWith("content/types.ts")) {
       const text = readFileSync(path, "utf8");
+      const line = (index) => text.slice(0, index).split("\n").length;
+      for (const match of text.matchAll(slotPattern)) {
+        if (match[3]?.includes("photo:")) continue;
+        found.push({ file: relative(root, path), line: line(match.index), needed: `${match[1] === "firm" ? "photograph from the firm" : "supporting photograph"}: ${match[2]}` });
+      }
       for (const pattern of patterns) {
         for (const match of text.matchAll(pattern)) {
-          const needed = (match[3] ? `${match[1]} photograph: ${match[3]}` : (match[2] ?? match[1])).replace(/\s+/g, " ").trim();
-          if (needed.startsWith("{")) continue;
-          const line = text.slice(0, match.index).split("\n").length;
-          found.push({ file: relative(root, path), line, needed });
+          const needed = (match[2] ?? match[1]).replace(/\s+/g, " ").trim();
+          if (needed.startsWith("{") || needed.startsWith("$")) continue;
+          found.push({ file: relative(root, path), line: line(match.index), needed });
         }
       }
     }

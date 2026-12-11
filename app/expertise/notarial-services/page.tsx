@@ -1,7 +1,7 @@
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Reveal, Rule, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
 import { Figure } from "@/components/ui/Figure";
 import { serviceFor, serviceMetadata } from "@/lib/service-page";
@@ -31,7 +31,8 @@ export default function NotarialPage() {
           </div>
           <Stagger as="ol" className="grid md:grid-cols-2 md:gap-x-16">
             {service.entries.map((entry, i) => (
-              <StaggerItem as="li" key={entry.document} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-navy/25 py-7">
+              <StaggerItem as="li" key={entry.document} className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-7">
+                <Rule edge="bottom" />
                 <span className="label pt-2">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="display display-sm">{entry.document}</h3>
@@ -45,12 +46,14 @@ export default function NotarialPage() {
 
       {/* The one champagne band this page is allowed: documents going abroad. */}
       <section data-ground="champagne" aria-labelledby="abroad">
-        <div className="wrap grid gap-8 py-[clamp(4rem,8vw,7rem)] md:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)_minmax(0,1.2fr)] md:items-center md:gap-16">
-          <Figure slot="notarial-seal" tone="ivory" sizes="(min-width: 64rem) 22vw, 100vw" className="max-w-[20rem]" />
-          <h2 id="abroad" className="display display-lg max-w-[12ch]">
-            Documents going abroad.
-          </h2>
-          <p className="max-w-[48ch] text-lg">{service.abroad}</p>
+        <div className="wrap grid gap-10 py-[clamp(4rem,8vw,7rem)] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center md:gap-20">
+          <Figure slot="notarial-seal" tone="ivory" sizes="(min-width: 64rem) 52vw, 100vw" />
+          <div>
+            <RevealText id="abroad" className="display display-lg max-w-[12ch]" text="Documents going abroad." />
+            <Reveal delay={0.15}>
+              <p className="mt-8 max-w-[44ch] text-lg">{service.abroad}</p>
+            </Reveal>
+          </div>
         </div>
       </section>
 

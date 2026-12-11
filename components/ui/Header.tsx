@@ -11,8 +11,8 @@ import { MobileMenu } from "./MobileMenu";
 const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 /**
- * The site header. Transparent over the first section of a page, then a
- * quiet ivory bar. It slides away on the way down and returns the moment the
+ * The site header. Transparent over the top strip of a page (and over the
+ * whole of the homepage sequence), then a quiet ivory bar. It slides away on the way down and returns the moment the
  * visitor scrolls up, so it never covers what they are reading.
  *
  * Scroll state is written straight to data attributes; only the menu is React state.
@@ -27,7 +27,8 @@ export function Header() {
     const header = ref.current;
     if (!header) return;
 
-    // Solid once the page's first section has left the header strip.
+    // Solid once the page's marked top has left the header strip. Interior pages mark a short strip
+    // (see TopZone), so no text ever passes behind an unbacked header; the homepage marks its whole sequence.
     const top = document.querySelector<HTMLElement>("[data-top]");
     let io: IntersectionObserver | undefined;
     if (top) {

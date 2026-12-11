@@ -28,18 +28,67 @@ export type ImageSlot = {
   kind: "firm" | "editorial";
   page: string;
   ratio: `${number} / ${number}`;
+  /** A taller ratio for phones, where a panoramic band would shrink to a strip. */
+  ratioSmall?: `${number} / ${number}`;
   brief: string;
   photo: Fact<Photo>;
 };
 
-const slot = (id: string, kind: ImageSlot["kind"], page: string, ratio: ImageSlot["ratio"], brief: string): ImageSlot => ({
+type SlotOptions = { ratioSmall?: ImageSlot["ratio"]; photo?: Photo };
+
+const slot = (
+  id: string,
+  kind: ImageSlot["kind"],
+  page: string,
+  ratio: ImageSlot["ratio"],
+  brief: string,
+  options: SlotOptions = {},
+): ImageSlot => ({
   id,
   kind,
   page,
   ratio,
+  ratioSmall: options.ratioSmall,
   brief,
-  photo: pending(`${kind === "firm" ? "photograph from the firm" : "supporting photograph"}: ${brief}`),
+  photo: options.photo ?? pending(`${kind === "firm" ? "photograph from the firm" : "supporting photograph"}: ${brief}`),
 });
+
+/*
+  Images supplied by the client on 11 December 2026. The client made them with
+  an AI image tool and has not yet said which one, so the licence line stays
+  open until the tool's terms for commercial use are confirmed. The files in
+  public/media are the supplied files, byte for byte, except where a line
+  below says a file is a crop.
+*/
+const suppliedSource = "Supplied by the client on 11 December 2026. Made with an AI image tool; the tool has not been stated.";
+const suppliedLicence = "Client-supplied. The generating tool's terms for commercial use are still to be confirmed by the client.";
+
+const stillLife: Photo = {
+  src: "/media/still-life-hand.jpg",
+  width: 1200,
+  height: 896,
+  alt: "A marble hand resting on a marble and brass plinth, beside a brass inkwell, a fountain pen and a document closed with a wax seal.",
+  source: suppliedSource,
+  licence: suppliedLicence,
+};
+
+const penDetail: Photo = {
+  src: "/media/still-life-pen-detail.jpg",
+  width: 520,
+  height: 650,
+  alt: "A fountain pen lying beside an open brass inkwell on a marble plinth.",
+  source: `${suppliedSource} This file is a crop of still-life-hand.jpg and is otherwise unaltered.`,
+  licence: suppliedLicence,
+};
+
+const statueSeal: Photo = {
+  src: "/media/statue-seal.jpg",
+  width: 1200,
+  height: 896,
+  alt: "A marble statue holding a brass seal above a stepped marble and brass plinth in a vaulted hall.",
+  source: suppliedSource,
+  licence: suppliedLicence,
+};
 
 /**
  * One photographic language for every slot: natural, neutral light from one
@@ -47,13 +96,13 @@ const slot = (id: string, kind: ImageSlot["kind"], page: string, ratio: ImageSlo
  * no people looking at the camera, no gavels, no courtroom, no handshake.
  */
 export const imagery = {
-  "home-firm": slot("home-firm", "editorial", "Home, the firm", "3 / 2", "an architectural interior in stone: a colonnade or corridor in raking side light, no people"),
-  "about-architecture": slot("about-architecture", "editorial", "About, band", "21 / 9", "a long view down a stone corridor or arcade, deep shadow, one source of daylight"),
-  "about-detail": slot("about-detail", "editorial", "About, margin", "4 / 5", "a close detail of a fountain pen resting on laid paper, shallow focus"),
+  "home-firm": slot("home-firm", "editorial", "Home, the firm", "3 / 2", "a still life in stone and brass that rewards a close look", { photo: stillLife }),
+  "about-architecture": slot("about-architecture", "editorial", "About, band", "21 / 9", "a long view down a stone corridor or arcade, deep shadow, one source of daylight", { ratioSmall: "4 / 3" }),
+  "about-detail": slot("about-detail", "editorial", "About, margin", "4 / 5", "a close detail of a fountain pen, shallow focus", { photo: penDetail }),
   "conveyancing-documents": slot("conveyancing-documents", "editorial", "Conveyancing", "3 / 2", "a title deed or bound documents with a brass key on a stone or timber surface, from above"),
-  "notarial-seal": slot("notarial-seal", "editorial", "Notarial services", "1 / 1", "a notarial seal or embossing press with a sheet of heavy paper, close, side light"),
-  "litigation-architecture": slot("litigation-architecture", "editorial", "Litigation", "21 / 9", "monumental columns or a stair in near darkness, light catching the edges"),
-  "labour-meeting": slot("labour-meeting", "editorial", "Labour law", "16 / 9", "an empty meeting table with two chairs in window light, no people, no screens"),
+  "notarial-seal": slot("notarial-seal", "editorial", "Notarial services", "4 / 3", "a notarial seal about to be impressed, close, side light", { photo: statueSeal }),
+  "litigation-architecture": slot("litigation-architecture", "editorial", "Litigation", "21 / 9", "monumental columns or a stair in near darkness, light catching the edges", { ratioSmall: "4 / 3" }),
+  "labour-meeting": slot("labour-meeting", "editorial", "Labour law", "16 / 9", "an empty meeting table with two chairs in window light, no people, no screens", { ratioSmall: "4 / 3" }),
   "contact-office": slot("contact-office", "firm", "Contact", "3 / 2", "the firm's own entrance or reception in Bloemfontein, early or late light"),
 } satisfies Record<string, ImageSlot>;
 

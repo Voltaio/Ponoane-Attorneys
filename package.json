@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "placeholders": "node scripts/placeholders.mjs"
+    "placeholders": "node scripts/placeholders.mjs",
+    "preview:bundle": "node scripts/preview-bundle.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { Beam } from "@/components/ui/Beam";
@@ -30,25 +31,34 @@ export default function AboutPage() {
 
       <Figure slot="about-architecture" />
 
+      {/* The story in ruled rows. On wide screens a detail photograph keeps the reader company in the margin. */}
       <section data-ground="ivory" className="py-[clamp(5rem,11vw,10rem)]">
-        <div className="wrap">
+        <div className="wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(14rem,20rem)] lg:gap-x-20">
           {about.sections.map((section, i) => (
-            <Reveal
-              as="section"
-              key={section.heading}
-              className="grid gap-4 border-t border-navy/25 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,0.6fr)] md:gap-12 md:py-16"
-            >
-              <p className="label md:pt-3">{section.margin}</p>
-              <div className="max-w-[40rem]">
-                <h2 className="display display-md">{section.heading}</h2>
-                {section.body.map((p) => (
-                  <p key={p.needed} className="mt-6">
-                    <Fill value={p} block />
-                  </p>
-                ))}
-              </div>
-              {i === 1 ? <Figure slot="about-detail" sizes="(min-width: 64rem) 16vw, 60vw" className="max-w-[16rem] md:-mt-24" /> : null}
-            </Reveal>
+            <Fragment key={section.heading}>
+              <Reveal
+                as="section"
+                rule
+                className="grid gap-4 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-12 md:py-16 lg:col-start-1"
+              >
+                <p className="label md:pt-3">{section.margin}</p>
+                <div className="max-w-[40rem]">
+                  <h2 className="display display-md">{section.heading}</h2>
+                  {section.body.map((p) => (
+                    <p key={p.needed} className="mt-6">
+                      <Fill value={p} block />
+                    </p>
+                  ))}
+                </div>
+              </Reveal>
+              {i === 1 ? (
+                <div className="pb-12 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:pb-0 lg:pt-16">
+                  <div className="max-w-[18rem] lg:sticky lg:top-28 lg:max-w-none">
+                    <Figure slot="about-detail" sizes="(min-width: 80rem) 20rem, 18rem" />
+                  </div>
+                </div>
+              ) : null}
+            </Fragment>
           ))}
         </div>
       </section>

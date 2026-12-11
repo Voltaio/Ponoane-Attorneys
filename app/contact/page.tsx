@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Fill } from "@/components/ui/Placeholder";
 import { site } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { TopZone } from "@/components/ui/TopZone";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Ponoane Attorneys, Bloemfontein",
@@ -21,7 +22,8 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
-      <div className="grid md:min-h-svh md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" data-top="light">
+      <div className="relative grid md:min-h-svh md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <TopZone tone="light" />
         <section data-ground="ivory" aria-labelledby="contact-heading">
           <div className="px-[var(--gutter)] pb-20 pt-[calc(var(--header-h)+clamp(3rem,7vw,6rem))] md:pb-28">
             <div className="max-w-[40rem] md:ml-auto md:mr-[clamp(0rem,4vw,4rem)]">

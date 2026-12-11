@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TopZone } from "@/components/ui/TopZone";
 
 /**
  * The typographic hero used by interior pages. Each page chooses its ground
@@ -16,7 +17,8 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <header data-ground={ground} data-top={ground === "navy" ? "dark" : "light"} className={className}>
+    <header data-ground={ground} className={`relative ${className}`}>
+      <TopZone tone={ground === "navy" ? "dark" : "light"} />
       <div className="wrap pb-[clamp(4rem,9vw,8rem)] pt-[calc(var(--header-h)+clamp(4rem,10vw,9rem))]">
         <p className="label">{label}</p>
         {children}

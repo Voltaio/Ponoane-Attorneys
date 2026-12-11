@@ -5,6 +5,7 @@ import { Figure } from "@/components/ui/Figure";
 import { Fill } from "@/components/ui/Placeholder";
 import { RevealText } from "@/components/motion/RevealText";
 import { Reveal } from "@/components/motion/Reveal";
+import { Spine } from "@/components/motion/Spine";
 import { serviceFor, serviceMetadata } from "@/lib/service-page";
 
 const service = serviceFor("conveyancing", "timeline");
@@ -35,20 +36,21 @@ export default function ConveyancingPage() {
                 <Fill value={service.duration} block />
               </p>
             </div>
-            <ol className="relative">
-              {/* The spine: one hairline with a pivot mark at each step. */}
-              <span className="absolute bottom-0 left-[0.5625rem] top-2 w-px bg-navy/30" aria-hidden="true" />
-              {service.steps.map((step, i) => (
-                <Reveal as="li" key={step.title} className="relative grid grid-cols-[1.125rem_minmax(0,1fr)] gap-6 pb-12 last:pb-0 md:gap-10">
-                  <span className="relative mt-[0.9rem] block h-px w-[1.125rem] bg-navy" aria-hidden="true" />
-                  <div>
-                    <p className="label">{String(i + 1).padStart(2, "0")}</p>
-                    <h3 className="display display-sm mt-2">{step.title}</h3>
-                    <p className="mt-3 max-w-[50ch]">{step.body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
+            {/* The spine: one hairline with a pivot mark at each step, filled as the reader moves down it. */}
+            <Spine>
+              <ol>
+                {service.steps.map((step, i) => (
+                  <Reveal as="li" key={step.title} className="relative grid grid-cols-[1.125rem_minmax(0,1fr)] gap-6 pb-12 last:pb-0 md:gap-10">
+                    <span className="relative mt-[0.9rem] block h-px w-[1.125rem] bg-navy" aria-hidden="true" />
+                    <div>
+                      <p className="label">{String(i + 1).padStart(2, "0")}</p>
+                      <h3 className="display display-sm mt-2">{step.title}</h3>
+                      <p className="mt-3 max-w-[50ch]">{step.body}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </ol>
+            </Spine>
           </div>
         </div>
       </section>

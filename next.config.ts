@@ -3,7 +3,7 @@ import createMDX from "@next/mdx";
 
 // Host-neutral on purpose: no output mode, adapter or provider-specific
 // setting is chosen here. See DEPLOYMENT.md.
-const nextConfig: NextConfig = {
+const site: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
   poweredByHeader: false,
   agentRules: false,
@@ -28,6 +28,27 @@ const nextConfig: NextConfig = {
     ];
   },
 };
+
+/*
+  The static preview bundle (npm run preview:bundle) is a review copy of the
+  built pages that runs without a server. It is not a deployment target: the
+  enquiry action is swapped for a stand-in that sends nothing, and images are
+  served as they are. scripts/preview-bundle.mjs rewrites the placeholder base
+  path afterwards so the copy works from any folder.
+*/
+const previewBundle: NextConfig = {
+  pageExtensions: site.pageExtensions,
+  poweredByHeader: false,
+  agentRules: false,
+  output: "export",
+  distDir: ".next-preview",
+  trailingSlash: true,
+  basePath: "/__preview_root__",
+  images: { unoptimized: true },
+  turbopack: { resolveAlias: { "@/app/contact/actions": "./lib/enquiry/preview-action.ts" } },
+};
+
+const nextConfig = process.env.PREVIEW_BUNDLE === "1" ? previewBundle : site;
 
 const withMDX = createMDX({});
 

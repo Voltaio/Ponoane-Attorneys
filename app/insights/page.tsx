@@ -4,7 +4,7 @@ import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { DraftNote, Fill } from "@/components/ui/Placeholder";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Rule, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
 import { insights } from "@/content/insights";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -33,7 +33,8 @@ export default function InsightsPage() {
           </div>
           <Stagger as="ol">
             {insights.map((article, i) => (
-              <StaggerItem as="li" key={article.slug} className="border-b border-navy/25">
+              <StaggerItem as="li" key={article.slug} className="relative">
+                <Rule edge="bottom" />
                 <Link
                   href={`/insights/${article.slug}`}
                   className="group grid gap-3 py-9 md:grid-cols-[4rem_minmax(0,0.7fr)_minmax(0,2fr)_2rem] md:items-baseline md:gap-8"

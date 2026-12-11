@@ -1,7 +1,7 @@
 import { ClosingCall } from "@/components/sections/ClosingCall";
 import { PageHero } from "@/components/sections/PageHero";
 import { Questions, ServiceJsonLd, WhoFor } from "@/components/sections/ServiceParts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, Rule } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
 import { Figure } from "@/components/ui/Figure";
 import { serviceFor, serviceMetadata } from "@/lib/service-page";
@@ -29,7 +29,8 @@ export default function LitigationPage() {
         </h2>
         <ol>
           {service.stages.map((stage, i) => (
-            <li key={stage.title} className="border-t border-ivory/20">
+            <li key={stage.title} className="relative">
+              <Rule />
               <Reveal className="wrap grid gap-4 py-[clamp(2.25rem,5vw,4.5rem)] md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)] md:items-baseline md:gap-10">
                 <span className="label">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="display text-[clamp(2rem,4.4vw,3.75rem)] leading-none">{stage.title}</h3>

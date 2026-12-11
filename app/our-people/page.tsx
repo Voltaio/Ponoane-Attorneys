@@ -8,6 +8,7 @@ import { Reveal, Wipe } from "@/components/motion/Reveal";
 import { otherPractitioners, people, type Person } from "@/content/people";
 import { isPending, type Fact } from "@/content/types";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { TopZone } from "@/components/ui/TopZone";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our people",
@@ -80,7 +81,8 @@ export default function OurPeoplePage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Our People", path: "/our-people" }])} />
-      <div data-ground="navy" data-top="dark" className="pt-[var(--header-h)]">
+      <div data-ground="navy" className="relative pt-[var(--header-h)]">
+        <TopZone tone="dark" short />
         {people.map((person, i) => (
           <Profile key={person.slug} person={person} lead={i === 0} />
         ))}

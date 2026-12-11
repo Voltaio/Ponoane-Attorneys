@@ -6,6 +6,7 @@ import { DraftNote, Fill } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
 import { additionalServices } from "@/content/services";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { TopZone } from "@/components/ui/TopZone";
 
 export const metadata: Metadata = pageMetadata({
   title: "Legal services in Bloemfontein",
@@ -19,7 +20,8 @@ export default function ExpertisePage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Expertise", path: "/expertise" }])} />
-      <div data-ground="navy" data-top="dark" className="min-h-svh">
+      <div data-ground="navy" className="relative min-h-svh">
+        <TopZone tone="dark" />
         <div className="wrap pb-24 pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))]">
           <Reveal className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
             <div>

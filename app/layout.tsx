@@ -9,6 +9,9 @@ import { site } from "@/content/site";
 import { heroBootScript } from "@/lib/hero-gates";
 import { indexable, siteUrl } from "@/lib/seo";
 import "./globals.css";
+// The opening sequence's styles ride in the one site stylesheet, so the homepage makes a single CSS request
+// and other pages never preload a stylesheet they do not use.
+import "@/components/hero/hero.css";
 
 // All three faces are under the SIL Open Font Licence and are downloaded at
 // build time and served from this site. No request goes to a font service

@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { DraftNote, Fill } from "@/components/ui/Placeholder";
 import { privacy } from "@/content/privacy";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { TopZone } from "@/components/ui/TopZone";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy policy and POPIA notice",
@@ -16,7 +17,8 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Privacy policy", path: "/privacy-policy" }])} />
-      <div data-ground="ivory" data-top="light">
+      <div data-ground="ivory" className="relative">
+        <TopZone tone="light" />
         <div className="wrap grid gap-12 pb-[clamp(5rem,10vw,9rem)] pt-[calc(var(--header-h)+clamp(4rem,9vw,8rem))] md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-20">
           <div className="md:sticky md:top-28 md:self-start">
             <p className="label">Privacy</p>

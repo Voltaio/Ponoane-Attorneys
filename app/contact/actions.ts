@@ -2,15 +2,9 @@
 
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
-import { parseEnquiry, type Enquiry, type FieldErrors } from "@/lib/enquiry/schema";
+import { parseEnquiry, type EnquiryState } from "@/lib/enquiry/schema";
 import { allow } from "@/lib/enquiry/rate-limit";
 import { getTransport } from "@/lib/enquiry/transport";
-
-export type EnquiryState =
-  | { status: "idle" }
-  | { status: "invalid"; errors: FieldErrors; values: Enquiry; consent: boolean }
-  | { status: "error"; message: string; values: Enquiry; consent: boolean }
-  | { status: "sent" };
 
 const MIN_FILL_MS = 2500;
 

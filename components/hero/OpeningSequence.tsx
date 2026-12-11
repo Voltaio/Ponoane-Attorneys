@@ -6,7 +6,6 @@ import { useScrollHero } from "@/lib/use-scroll-hero";
 import { REDUCED_MOTION } from "@/lib/hero-gates";
 import { scalesMotion, statue } from "@/content/hero";
 import { site } from "@/content/site";
-import "./hero.css";
 
 const LOCKUP = "/brand/ponoane-lockup-approved.png";
 

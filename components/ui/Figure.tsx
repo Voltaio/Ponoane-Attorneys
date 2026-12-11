@@ -3,8 +3,8 @@
 import Image from "next/image";
 import * as m from "motion/react-m";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { imagery, type ImageSlotId } from "@/content/imagery";
+import { useRef, type CSSProperties } from "react";
+import { imagery, type ImageSlot, type ImageSlotId } from "@/content/imagery";
 import { isPending } from "@/content/types";
 
 /**
@@ -26,7 +26,7 @@ export function Figure({
   /** Ground of the drawn panel, chosen to sit on the section it is in. */
   tone?: "stone" | "ivory" | "navy";
 }) {
-  const data = imagery[slot];
+  const data: ImageSlot = imagery[slot];
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -36,7 +36,7 @@ export function Figure({
     <m.figure
       ref={ref}
       className={`figure ${className}`}
-      style={{ aspectRatio: data.ratio }}
+      style={{ "--ratio": data.ratio, "--ratio-sm": data.ratioSmall ?? data.ratio } as CSSProperties}
       initial={reduced ? false : { clipPath: "inset(100% 0 0 0)" }}
       whileInView={{ clipPath: "inset(0% 0 0 0)" }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}

@@ -3,6 +3,9 @@ import { insights } from "@/content/insights";
 import { services } from "@/content/services";
 import { absolute } from "@/lib/seo";
 
+// Both files are fixed at build time. Saying so lets a static export include them.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",

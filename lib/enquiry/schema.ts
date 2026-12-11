@@ -13,6 +13,13 @@ export type Enquiry = {
 export type FieldName = keyof Enquiry | "consent";
 export type FieldErrors = Partial<Record<FieldName, string>>;
 
+/** What the form shows after a submission. Shared by the server action and the preview stand-in. */
+export type EnquiryState =
+  | { status: "idle" }
+  | { status: "invalid"; errors: FieldErrors; values: Enquiry; consent: boolean }
+  | { status: "error"; message: string; values: Enquiry; consent: boolean }
+  | { status: "sent" };
+
 export const LIMITS = { name: 100, email: 254, telephone: 24, message: 2000, messageMin: 20 } as const;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

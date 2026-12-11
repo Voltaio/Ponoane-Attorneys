@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { sendEnquiry, type EnquiryState } from "@/app/contact/actions";
-import { AREAS, LIMITS, type FieldName } from "@/lib/enquiry/schema";
+import { sendEnquiry } from "@/app/contact/actions";
+import { AREAS, LIMITS, type EnquiryState, type FieldName } from "@/lib/enquiry/schema";
 import { Button } from "./Button";
 
 const initial: EnquiryState = { status: "idle" };
