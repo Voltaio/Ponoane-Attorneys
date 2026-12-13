@@ -1,0 +1,89 @@
+# Ponoane Attorneys Inc. website: static export on Apache / LiteSpeed (cPanel).
+# Copied into out/ by the build. Upload it with the rest of out/ into public_html.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# Folders such as /services also exist as pages (services.html): never add a slash.
+DirectorySlash Off
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# --------------------------------------------------------------------- routes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS only.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # One address: www goes to the bare domain.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Settings for enquiry.php and server files are never served to the web.
+  RewriteRule ^(enquiry-config\.json|\.ponoane-enquiry)(/|$) - [F,L]
+
+  # /about.html and /about/ both go to /about.
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+  RewriteCond %1 !^(404|index)$
+  RewriteRule ^ /%1 [R=301,L,NE]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/+$ /$1 [R=301,L]
+
+  # /about is served from about.html.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# ---------------------------------------------------------- security headers
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Next.js writes small inline scripts and styles into every page, hence 'unsafe-inline'.
+  # Nothing is loaded from another site.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+ServerSignature Off
+
+# ------------------------------------------------------------------- caching
+<IfModule mod_headers.c>
+  # Pages and route data: always check for a newer version.
+  <FilesMatch "\.(html|txt|xml|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Photographs, logos and other public files: one month.
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # The enquiry handler's answers are never cached.
+  <Files "enquiry.php">
+    Header set Cache-Control "no-store"
+  </Files>
+</IfModule>
+<IfModule mod_rewrite.c>
+  # Scripts, styles and fonts carry a content hash in their name: cache for a year.
+  RewriteRule ^_next/static/ - [E=IMMUTABLE:1]
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE
+  Header set Cache-Control "public, max-age=31536000, immutable" env=REDIRECT_IMMUTABLE
+</IfModule>
+
+# --------------------------------------------------------------- compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/xml image/svg+xml application/manifest+json
+</IfModule>

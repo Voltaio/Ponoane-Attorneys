@@ -39,7 +39,7 @@ const UNUSED = /^_(build|ssg|clientMiddleware)Manifest\.js$/;
 
 if (!process.argv.includes("--no-build")) {
   rmSync(exported, { recursive: true, force: true });
-  const build = spawnSync("npx", ["next", "build"], { cwd: root, stdio: "inherit", env: { ...process.env, PREVIEW_BUNDLE: "1" } });
+  const build = spawnSync("npx", ["next", "build"], { cwd: root, stdio: "inherit", env: { ...process.env, PREVIEW_BUNDLE: "1", SITE_INDEXABLE: "false" } });
   if (build.status !== 0) process.exit(build.status ?? 1);
 }
 if (!existsSync(join(exported, "index.html"))) {

@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef, useState } from "react";
-import { sendEnquiry } from "@/app/contact/actions";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { ENQUIRY_ENDPOINT, submitEnquiry } from "@/lib/enquiry/submit";
 import { AREAS, LIMITS, type EnquiryState, type FieldName } from "@/lib/enquiry/schema";
 import { Button } from "./Button";
 
 const initial: EnquiryState = { status: "idle" };
 
 /**
- * The enquiry form. It collects only what is needed to reply, validates on
- * the server, and works without JavaScript. It never asks for documents.
+ * The enquiry form. It collects only what is needed to reply, validates in
+ * the browser and again on the server (public/enquiry.php), and still works
+ * without JavaScript, when the browser posts it to the handler directly. It
+ * never asks for documents.
  */
 export function EnquiryForm() {
-  const [state, action, sending] = useActionState(sendEnquiry, initial);
+  const [state, setState] = useState<EnquiryState>(initial);
+  const [sending, startSending] = useTransition();
   const [started, setStarted] = useState("");
   const summary = useRef<HTMLDivElement>(null);
   const done = useRef<HTMLDivElement>(null);
@@ -28,6 +31,16 @@ export function EnquiryForm() {
     if (state.status === "invalid" || state.status === "error") summary.current?.focus();
     if (state.status === "sent") done.current?.focus();
   }, [state]);
+
+  const send = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending) return;
+    const form = new FormData(event.currentTarget);
+    startSending(async () => {
+      const next = await submitEnquiry(form);
+      startSending(() => setState(next));
+    });
+  };
 
   if (state.status === "sent") {
     return (
@@ -54,7 +67,13 @@ export function EnquiryForm() {
     ) : null;
 
   return (
-    <form action={action} noValidate className="grid gap-7">
+    <form
+      action={ENQUIRY_ENDPOINT || undefined}
+      method="post"
+      onSubmit={send}
+      noValidate
+      className="grid gap-7"
+    >
       {state.status !== "idle" ? (
         <div ref={summary} tabIndex={-1} role="alert" className="border border-navy p-5 outline-none">
           {state.status === "error" ? (

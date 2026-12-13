@@ -1,12 +1,15 @@
 import { parseEnquiry, type EnquiryState } from "./schema";
 
 /**
- * Stand-in for the enquiry action in the static preview bundle (see
+ * Stand-in for lib/enquiry/submit.ts in the static preview bundle (see
  * scripts/preview-bundle.mjs). A static copy of the site has no server, so
  * this runs the same validation in the browser and then says plainly that
  * nothing was sent. It is never part of a real build.
  */
-export async function sendEnquiry(_previous: EnquiryState, form: FormData): Promise<EnquiryState> {
+/** A preview has no handler: without JavaScript the form simply reloads the page. */
+export const ENQUIRY_ENDPOINT = "";
+
+export async function submitEnquiry(form: FormData): Promise<EnquiryState> {
   const { values, errors } = parseEnquiry(form);
   const consent = form.get("consent") === "yes";
   if (Object.keys(errors).length > 0) return { status: "invalid", errors, values, consent };

@@ -1,36 +1,25 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
-// Production runs on cPanel Node.js hosting (CloudLinux Node.js Selector,
-// Passenger) at registerdomain.co.za. "standalone" builds a self-contained
-// server (server.js plus only the modules it needs), so the host never has to
-// install packages or build. See DEPLOYMENT.md.
+// Production is a static export for standard cPanel shared hosting (Apache
+// and PHP, no Node.js): `npm run build` writes the whole site to out/. Two
+// things a server used to do are handled at build time or by the host:
+// - images: lib/image-loader.ts names a pre-sized WebP copy for every width
+//   the pages ask for, and scripts/optimise-images.mjs makes those copies;
+// - the enquiry form posts to public/enquiry.php.
+// Security headers, HTTPS and the 404 page live in public/.htaccess.
+// See DEPLOYMENT.md.
 const site: NextConfig = {
-  output: "standalone",
+  output: "export",
   pageExtensions: ["ts", "tsx", "mdx"],
   poweredByHeader: false,
   agentRules: false,
   // The site is served from the root of its domain. The page curtain reads this.
   env: { NEXT_PUBLIC_BASE_PATH: "" },
   images: {
-    formats: ["image/avif", "image/webp"],
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     qualities: [75, 90],
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "DENY" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-    ];
   },
 };
 
@@ -51,7 +40,7 @@ const previewBundle: NextConfig = {
   basePath: "/__preview_root__",
   env: { NEXT_PUBLIC_BASE_PATH: "/__preview_root__" },
   images: { unoptimized: true },
-  turbopack: { resolveAlias: { "@/app/contact/actions": "./lib/enquiry/preview-action.ts" } },
+  turbopack: { resolveAlias: { "@/lib/enquiry/submit": "./lib/enquiry/preview-action.ts" } },
 };
 
 const nextConfig = process.env.PREVIEW_BUNDLE === "1" ? previewBundle : site;

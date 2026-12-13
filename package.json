@@ -7,13 +7,12 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/optimise-images.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "placeholders": "node scripts/placeholders.mjs",
-    "preview:bundle": "node scripts/preview-bundle.mjs",
-    "package:release": "node scripts/package-release.mjs"
+    "preview:bundle": "node scripts/preview-bundle.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -33,6 +32,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }
