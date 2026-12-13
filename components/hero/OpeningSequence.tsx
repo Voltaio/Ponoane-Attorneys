@@ -5,15 +5,15 @@ import { useState, useEffect, type ReactNode } from "react";
 import { useScrollHero } from "@/lib/use-scroll-hero";
 import { REDUCED_MOTION } from "@/lib/hero-gates";
 import { scalesMotion, statue } from "@/content/hero";
+import { LOGO } from "@/components/ui/Logo";
 import { site } from "@/content/site";
 
 /**
- * The approved lockup with its navy background made transparent, cropped to
- * the artwork and otherwise untouched: every pixel of the lettering is the
- * approved file's own, at its full resolution. It is served as it is, with no
- * recompression, so the name stays crisp at the size it is shown.
+ * The approved logo, exactly as the firm supplied it (see components/ui/Logo).
+ * Its ground is the site's navy, so the whole file is shown, margin and all,
+ * and the logo sits centred as it does in the file. It is served as it is,
+ * with no resizing or recompression.
  */
-const LOCKUP = "/brand/ponoane-lockup-ivory.png";
 
 /**
  * The homepage opening sequence: navy, the approved lockup, the statue, the
@@ -64,11 +64,11 @@ export function OpeningSequence({ children }: { children: ReactNode }) {
               <Image
                 key={part}
                 className={`part-${part}`}
-                src={LOCKUP}
+                src={LOGO.src}
                 alt=""
-                width={1380}
-                height={898}
-                sizes="(max-width: 720px) 78vw, 680px"
+                width={LOGO.width}
+                height={LOGO.height}
+                sizes="(max-width: 720px) 100vw, 896px"
                 unoptimized
                 loading="eager"
                 fetchPriority={part === "monogram" ? "high" : undefined}

@@ -20,7 +20,7 @@ export const awaiting = {
     pending("each named client's consent to being listed on the site"),
     pending("the firm's confirmation of the statement that it is among the very few black-owned firms rendering conveyancing and notarial services"),
     pending("the firm's confirmation of the statement about its trust and business banking accounts"),
-    pending("confirmation that the years of experience are current"),
+    pending("confirmation that the years of experience by field below 27 are current (27 years overall is confirmed)"),
   ],
   privacy: [
     pending("the name of the firm's Information Officer"),

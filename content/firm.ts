@@ -180,13 +180,12 @@ export const firm = {
 
   /**
    * Figures the profile states, set as plain text. "More than eight" and "more
-   * than seven" are its words. The years of experience are as the profile
-   * records them for litigation and for labour law; the firm should confirm
-   * the figure is current.
+   * than seven" are its words. The 27 years of experience were confirmed by
+   * the firm on 13 December 2026.
    */
   figures: [
     { figure: String(site.founded.year), label: "Established", note: `${site.founded.month} ${site.founded.year}, in the ${site.contact.district} of ${site.city}.` },
-    { figure: "25 years", label: "Experience", note: "Mr Ponoane's years in litigation and in labour law." },
+    { figure: "27 years", label: "Experience", note: "Mr Ponoane's years of professional experience." },
     { figure: "8+", label: "Full-time employees", note: "More than eight today, from a one-man practice." },
     { figure: "7+", label: "Candidate attorneys trained", note: "More than seven. Some now direct their own firms." },
   ],

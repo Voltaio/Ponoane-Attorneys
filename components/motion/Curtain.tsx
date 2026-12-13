@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Monogram } from "@/components/ui/Monogram";
+import { LOGO_WINDOWS, LogoWindow } from "@/components/ui/Logo";
 
 /** How long the curtain takes to close before the next page is asked for. */
 const COVER_MS = 470;
@@ -102,7 +102,7 @@ export function Curtain() {
         setFrom(null);
       }}
     >
-      <Monogram />
+      <LogoWindow window={LOGO_WINDOWS.monogram} />
     </div>
   );
 }

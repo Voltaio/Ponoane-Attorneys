@@ -49,14 +49,14 @@
   background: var(--color-navy);
 }
 
-/* The approved lockup, with only its background removed. Its three parts are
-   three windows onto the same file, so proportions and spacing are the
-   original's by construction. At 42.5rem the lettering is shown at the file's
-   own resolution on a high-density screen, which is as sharp as it can be. */
+/* The approved logo, exactly as supplied. Its three parts are three windows
+   onto the same file, so proportions and spacing are the original's by
+   construction. The file's empty navy margin is part of the box, which keeps
+   the logo centred as it is in the file. */
 .lockup {
   position: relative;
-  width: min(76vw, 84vh, 42.5rem);
-  aspect-ratio: 1380 / 898;
+  width: min(90vw, 150vh, 56rem);
+  aspect-ratio: 1280 / 604;
 }
 .lockup img {
   position: absolute;
@@ -65,15 +65,15 @@
   height: 100%;
 }
 .lockup .part-monogram {
-  clip-path: inset(0 0 40.6% 0);
+  clip-path: inset(0 0 50.4% 0);
   animation: lockup-rise var(--dur-4) var(--ease-settle) both;
 }
 .lockup .part-wordmark {
-  clip-path: inset(59.4% 0 11.1% 0);
+  clip-path: inset(49.6% 0 24.6% 0);
   animation: lockup-wipe 1500ms var(--ease-rest) 450ms both;
 }
 .lockup .part-descriptor {
-  clip-path: inset(88.9% 0 0 0);
+  clip-path: inset(75.4% 0 0 0);
   animation: lockup-fade var(--dur-4) var(--ease-settle) 1500ms both;
 }
 @keyframes lockup-fade {
@@ -96,10 +96,10 @@
 }
 @keyframes lockup-wipe {
   from {
-    clip-path: inset(59.4% 90% 11.1% 0);
+    clip-path: inset(49.6% 72% 24.6% 0);
   }
   to {
-    clip-path: inset(59.4% 0 11.1% 0);
+    clip-path: inset(49.6% 0 24.6% 0);
   }
 }
 
@@ -223,8 +223,16 @@
     min-height: 0;
     padding: calc(var(--header-h) + 2.5rem) var(--gutter) 2.75rem;
   }
+  /* On a phone the file's empty margin may run into the gutters, so the
+     logo itself can use the full width. The column is pinned to the box so
+     the wider file overflows both gutters equally and stays centred. */
+  .hero-identity {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
   .lockup {
-    width: min(21rem, 84%);
+    width: min(100vw, 30rem);
+    max-width: none;
   }
   .hero-frame {
     aspect-ratio: 4 / 5;

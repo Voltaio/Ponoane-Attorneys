@@ -1,18 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
+import { LOGO_WINDOWS, LogoWindow } from "@/components/ui/Logo";
 import { AddressLines, ContactPersons, EmailLink, PostalLines, TelephoneLink } from "@/components/ui/ContactLines";
 import { footerLegal, primaryNav } from "@/content/navigation";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
-/** The footer: the approved lockup on navy, the navigation, the practice areas and the firm's details. */
+/** The footer: the approved logo on navy, the navigation, the practice areas and the firm's details. */
 export function Footer() {
   return (
     <footer data-ground="navy">
       <div className="wrap grid gap-14 py-[clamp(4rem,8vw,6.5rem)] md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
         <div>
           <Link href="/" className="footer-mark block" aria-label={`${site.name}, home`}>
-            <Image src="/brand/ponoane-lockup-ivory.png" alt={site.name} width={1380} height={898} sizes="240px" unoptimized className="h-auto w-full" />
+            <LogoWindow window={LOGO_WINDOWS.lockup} alt={site.name} className="w-full" />
           </Link>
           <p className="small text-quiet mt-8 max-w-[34ch]">
             {site.legalName} Attorneys, notaries and conveyancers, established in {site.city} in {site.founded.month} {site.founded.year}.

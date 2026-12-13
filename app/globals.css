@@ -588,7 +588,7 @@ html[data-ink="dark"] body .site-header:not([data-solid="true"]) {
 .site-header .mark {
   opacity: var(--hdr-mark, 1);
 }
-/* The header identity is the approved PONOANE wordmark: the lockup's own
+/* The header identity is the approved PONOANE wordmark: the logo's own
    lettering, shown through a mask so that it takes the header's ink colour. */
 .brand {
   display: inline-flex;
@@ -598,7 +598,7 @@ html[data-ink="dark"] body .site-header:not([data-solid="true"]) {
   display: block;
   flex: none;
   height: 0.9375rem;
-  aspect-ratio: 1087 / 141;
+  aspect-ratio: 551 / 64;
   background-color: currentColor;
   -webkit-mask: url("/brand/ponoane-wordmark-mask.png") center / contain no-repeat;
   mask: url("/brand/ponoane-wordmark-mask.png") center / contain no-repeat;
@@ -911,6 +911,18 @@ body.paused *::after {
   pointer-events: none;
 }
 
+/* A window onto the approved logo file (components/ui/Logo.tsx). */
+.logo-window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.logo-window img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
 /* The curtain between pages. */
 .curtain {
   position: fixed;
@@ -923,7 +935,7 @@ body.paused *::after {
   pointer-events: none;
   clip-path: inset(100% 0 0 0);
 }
-.curtain svg {
+.curtain .logo-window {
   height: 4.25rem;
   width: auto;
   opacity: 0;
@@ -932,13 +944,13 @@ body.paused *::after {
   pointer-events: auto;
   animation: curtain-cover 480ms var(--ease-rest) both;
 }
-.curtain[data-state="cover"] svg {
+.curtain[data-state="cover"] .logo-window {
   animation: curtain-mark 420ms var(--ease-settle) 160ms both;
 }
 .curtain[data-state="reveal"] {
   animation: curtain-reveal 760ms var(--ease-rest) 80ms both;
 }
-.curtain[data-state="reveal"] svg {
+.curtain[data-state="reveal"] .logo-window {
   opacity: 1;
   animation: curtain-mark 300ms var(--ease-rest) reverse both;
 }
@@ -1461,7 +1473,7 @@ body.paused *::after {
 /* ------------------------------------------------------------------ footer */
 
 .footer-mark {
-  width: 15rem;
+  width: 17.5rem;
   max-width: 100%;
 }
 /* In the footer each name stands over its number, so the two entries match at every width. */

@@ -118,13 +118,13 @@ export const services: readonly Service[] = [
       heading: "Prepared for every court the matter can reach.",
       body: [
         "A constitutional case rests on careful preparation: the facts properly established, the right precisely identified and the relief framed so that a court is able to grant it.",
-        "The firm brings to that work a director admitted to appear in every court a constitutional matter can reach, and 25 years of experience in litigation. It also brings its location. Appeals to the Supreme Court of Appeal are heard in Bloemfontein, the city in which the firm practises.",
+        "The firm brings to that work a director admitted to appear in every court a constitutional matter can reach, and 27 years of experience in litigation. It also brings its location. Appeals to the Supreme Court of Appeal are heard in Bloemfontein, the city in which the firm practises.",
       ],
     },
     note: "The Constitution and the Bill of Rights: in the words of the firm's mission, its major tool.",
     practitioner: {
       standing: ["Right of appearance in the High Court, the Supreme Court of Appeal and the Constitutional Court"],
-      years: [{ field: "Litigation", years: 25 }],
+      years: [{ field: "Litigation", years: 27 }],
     },
     plate: "constitutional",
     companion: "statutes",
@@ -187,14 +187,14 @@ export const services: readonly Service[] = [
       heading: "Candour first, then the case.",
       body: [
         "Litigation rewards preparation and candour. A client is entitled to know early how strong the case is, what pursuing it is likely to involve, and whether a negotiated outcome would serve better than a judgment.",
-        "The firm's litigation practice rests on 25 years of experience, and 22 in the recovery of debt.",
+        "The firm's litigation practice rests on 27 years of experience, and 22 in the recovery of debt.",
       ],
     },
     note: "From the lower courts to the Supreme Court of Appeal, which sits in Bloemfontein.",
     practitioner: {
       standing: ["Right of appearance in the High Court, the Supreme Court of Appeal and the Constitutional Court"],
       years: [
-        { field: "Litigation", years: 25 },
+        { field: "Litigation", years: 27 },
         { field: "Debt collection", years: 22 },
       ],
     },
@@ -262,7 +262,7 @@ export const services: readonly Service[] = [
       standing: ["Commercial litigation is among the matters he attends to"],
       years: [
         { field: "Contracts: drafting and interpretation", years: 23 },
-        { field: "Litigation", years: 25 },
+        { field: "Litigation", years: 27 },
         { field: "Debt collection", years: 22 },
       ],
     },
@@ -327,7 +327,7 @@ export const services: readonly Service[] = [
         "Chairman of disciplinary hearings",
         "Formerly part-time Commissioner at the CCMA, the PHSDSBC and the Dispute Resolution Centre for the Free State and Northern Cape",
       ],
-      years: [{ field: "Labour law: the CCMA and the Labour Court", years: 25 }],
+      years: [{ field: "Labour law: the CCMA and the Labour Court", years: 27 }],
     },
     plate: "disciplinary",
     companion: "statutes",
@@ -395,7 +395,7 @@ export const services: readonly Service[] = [
     value: {
       heading: "Seen from more than one side.",
       body: [
-        "Labour disputes move quickly, and turn on procedure as much as on merit. The firm's practice in this field rests on 25 years of experience in the CCMA and the Labour Court, and in the drafting and interpretation of labour contracts.",
+        "Labour disputes move quickly, and turn on procedure as much as on merit. The firm's practice in this field rests on 27 years of experience in the CCMA and the Labour Court, and in the drafting and interpretation of labour contracts.",
         "It is led by a director who has worked within a national trade union, sat as a part-time commissioner and chaired disciplinary hearings. He has seen the process from more than one side.",
       ],
     },
@@ -406,8 +406,8 @@ export const services: readonly Service[] = [
         "Accredited Employee Assessor, Department of Labour, since 2001",
       ],
       years: [
-        { field: "Labour law: the CCMA and the Labour Court", years: 25 },
-        { field: "Labour contracts: drafting and interpretation", years: 25 },
+        { field: "Labour law: the CCMA and the Labour Court", years: 27 },
+        { field: "Labour contracts: drafting and interpretation", years: 27 },
       ],
     },
     plate: "labour",
@@ -470,7 +470,7 @@ export const services: readonly Service[] = [
     note: "Forensic investigators and legal compliance practitioners.",
     practitioner: {
       standing: ["Experience of presiding and adjudicating in different forums", "Chairman of disciplinary hearings"],
-      years: [{ field: "Litigation", years: 25 }],
+      years: [{ field: "Litigation", years: 27 }],
     },
     plate: "forensic",
     companion: "deedsDesk",
@@ -528,7 +528,7 @@ export const services: readonly Service[] = [
     note: "Everyone has the right to an environment that is not harmful to their health or well-being. Section 24 of the Constitution.",
     practitioner: {
       standing: ["Right of appearance in the High Court, the Supreme Court of Appeal and the Constitutional Court"],
-      years: [{ field: "Litigation", years: 25 }],
+      years: [{ field: "Litigation", years: 27 }],
     },
     plate: "environmental",
     companion: "statutes",
