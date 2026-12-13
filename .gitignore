@@ -12,3 +12,4 @@ npm-debug.log*
 .DS_Store
 /work/
 /test-results/
+release/

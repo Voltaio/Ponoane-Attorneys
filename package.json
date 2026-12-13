@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "placeholders": "node scripts/placeholders.mjs",
-    "preview:bundle": "node scripts/preview-bundle.mjs"
+    "preview:bundle": "node scripts/preview-bundle.mjs",
+    "package:release": "node scripts/package-release.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

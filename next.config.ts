@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
-// Host-neutral on purpose: no output mode, adapter or provider-specific
-// setting is chosen here. See DEPLOYMENT.md.
+// Production runs on cPanel Node.js hosting (CloudLinux Node.js Selector,
+// Passenger) at registerdomain.co.za. "standalone" builds a self-contained
+// server (server.js plus only the modules it needs), so the host never has to
+// install packages or build. See DEPLOYMENT.md.
 const site: NextConfig = {
+  output: "standalone",
   pageExtensions: ["ts", "tsx", "mdx"],
   poweredByHeader: false,
   agentRules: false,
